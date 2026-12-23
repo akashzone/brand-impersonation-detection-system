@@ -901,7 +901,7 @@ Status as of 2026-12-23 (see `docs/implementation-roadmap.md` for progress):
 - Repository: Git, npm workspaces, ESLint and Prettier configured; hosted on GitHub (public).
 - Research proposal: Kept locally at `docs/research-proposal.pdf` and ignored by Git, because it contains personal details.
 - Frontend: Not implemented.
-- Backend: Basic Express application with validated environment settings; no endpoints yet.
+- Backend: Basic Express application with validated environment settings and central error handling; no endpoints yet.
 - Database: Not configured.
 - Detection modules: Not implemented.
 - Sandbox: Not implemented.

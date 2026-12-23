@@ -48,7 +48,7 @@ This installs the development tools and links the `server` workspace. Copy `serv
 npm run dev
 ```
 
-It listens on http://127.0.0.1:3000 by default and restarts when you change a file. It has no endpoints yet, so every address answers 404. Press Ctrl+C to stop it.
+It listens on http://127.0.0.1:3000 by default and restarts when you change a file. It has no endpoints yet, so every address answers with a 404 error in JSON. Press Ctrl+C to stop it.
 
 ### Settings
 

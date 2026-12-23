@@ -1,6 +1,6 @@
 # Architecture
 
-This document describes the planned design. Nothing here has been built yet. The reasons behind each choice are in the [decision records](decisions/README.md).
+This document describes the planned design. So far, only the basic API and its error responses have been built. The reasons behind each choice are in the [decision records](decisions/README.md).
 
 ## Overview
 
@@ -36,6 +36,16 @@ flowchart TD
 7. The browser, which has been polling, shows the report.
 
 If one module fails, the others still finish. The report then says the analysis is incomplete.
+
+## Error responses
+
+Every error has the same JSON format:
+
+```json
+{ "error": { "code": "NOT_FOUND", "message": "This address does not exist." } }
+```
+
+`code` is a fixed name for the frontend to check. `message` is for people to read. If something unexpected fails, the visitor sees only a general message, and the details go to the server log.
 
 ## Detection modules
 

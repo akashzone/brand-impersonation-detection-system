@@ -2,7 +2,7 @@
 
 Phases are done in order, one approved task at a time. The reasons for this order are in [ADR-008](decisions/008-roadmap-order.md).
 
-**Current position:** Phase 1. The Express application runs with validated settings; central error handling is next.
+**Current position:** Phase 1. The Express application has validated settings and central error handling; security headers, CORS and size limits are next.
 
 | Phase | Goal | Needs an API key | Status |
 |---|---|---|---|
@@ -36,7 +36,7 @@ A phase is complete only when its tests have been run and pass.
 - [x] ESLint and Prettier
 - [x] Express application, with Jest and Supertest
 - [x] Environment validation with Zod
-- [ ] Central error handling and 404 responses
+- [x] Central error handling and 404 responses
 - [ ] Security headers, CORS and request size limits
 - [ ] Docker Compose with PostgreSQL (host port 5433) and Redis
 - [ ] Prisma setup
