@@ -36,13 +36,22 @@ The system never says that an offer is safe. An AI model helps to extract names 
 
 ## Setup
 
-You need Node.js 22 or later. From the project root, run:
+You need Node.js 22.13 or later in the 22 series, or Node.js 24 or later. From the project root, run:
 
 ```
 npm install
 ```
 
-This links the `server` workspace. There is nothing to start yet; more steps are added as Phase 1 continues.
+This installs the development tools and links the `server` workspace. There is nothing to start yet; more steps are added as Phase 1 continues.
+
+### Code quality commands
+
+| Command | What it does |
+|---|---|
+| `npm run lint` | Reports likely mistakes |
+| `npm run lint:fix` | Fixes the mistakes that can be fixed automatically |
+| `npm run format` | Rewrites files in the standard layout |
+| `npm run format:check` | Reports layout problems without changing files |
 
 ## Documentation
 

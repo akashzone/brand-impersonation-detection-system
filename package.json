@@ -4,9 +4,21 @@
   "private": true,
   "description": "Explainable risk analysis of brand collaboration messages for independent content creators",
   "engines": {
-    "node": ">=22"
+    "node": "^22.13.0 || >=24"
   },
   "workspaces": [
     "server"
-  ]
+  ],
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  }
 }

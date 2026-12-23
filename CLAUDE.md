@@ -892,7 +892,8 @@ Stop and wait for the developer to approve moving to the next implementation ste
 Status as of 2026-12-23 (see `docs/implementation-roadmap.md` for progress):
 
 - Planning documents: Written and approved.
-- Repository: Git and npm workspaces configured locally; no GitHub remote yet.
+- Repository: Git, npm workspaces, ESLint and Prettier configured; hosted on GitHub (public).
+- Research proposal: Kept locally at `docs/research-proposal.pdf` and ignored by Git, because it contains personal details.
 - Frontend: Not implemented.
 - Backend: Not implemented.
 - Database: Not configured.
