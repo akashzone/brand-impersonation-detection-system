@@ -4,7 +4,7 @@ A web application that helps independent content creators check whether a brand 
 
 A creator pastes a message or uploads a screenshot. The system checks it with several independent signals and returns a risk report that shows the evidence behind the score.
 
-> **Status:** the repository is set up and no application code exists yet. See the [roadmap](docs/implementation-roadmap.md) for current progress.
+> **Status:** the foundation is being built. The API starts, but it has no features yet. See the [roadmap](docs/implementation-roadmap.md) for current progress.
 
 ## What it checks
 
@@ -42,12 +42,21 @@ You need Node.js 22.13 or later in the 22 series, or Node.js 24 or later. From t
 npm install
 ```
 
-This installs the development tools and links the `server` workspace. There is nothing to start yet; more steps are added as Phase 1 continues.
+This installs the development tools and links the `server` workspace. Then start the API:
 
-### Code quality commands
+```
+npm run dev
+```
+
+It listens on http://127.0.0.1:3000 and restarts when you change a file. It has no endpoints yet, so every address answers 404. Press Ctrl+C to stop it.
+
+### Commands
 
 | Command | What it does |
 |---|---|
+| `npm run dev` | Starts the API and restarts it on changes |
+| `npm start` | Starts the API without watching for changes |
+| `npm test` | Runs the server tests |
 | `npm run lint` | Reports likely mistakes |
 | `npm run lint:fix` | Fixes the mistakes that can be fixed automatically |
 | `npm run format` | Rewrites files in the standard layout |

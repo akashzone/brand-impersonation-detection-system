@@ -30,4 +30,10 @@ module.exports = [
       'no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
     },
   },
+
+  // Jest provides describe, it, expect and similar functions to test files.
+  {
+    files: ['server/tests/**/*.js'],
+    languageOptions: { globals: globals.jest },
+  },
 ];

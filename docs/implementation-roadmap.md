@@ -2,7 +2,7 @@
 
 Phases are done in order, one approved task at a time. The reasons for this order are in [ADR-008](decisions/008-roadmap-order.md).
 
-**Current position:** Phase 1. The repository, ESLint and Prettier are set up; the Express application is next.
+**Current position:** Phase 1. The basic Express application runs and is tested; environment validation is next.
 
 | Phase | Goal | Needs an API key | Status |
 |---|---|---|---|
@@ -34,7 +34,7 @@ A phase is complete only when its tests have been run and pass.
 
 - [x] Git repository, ignore rules, line-ending rules, npm workspaces
 - [x] ESLint and Prettier
-- [ ] Express application
+- [x] Express application, with Jest and Supertest
 - [ ] Environment validation with Zod
 - [ ] Central error handling and 404 responses
 - [ ] Security headers, CORS and request size limits

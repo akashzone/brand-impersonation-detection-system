@@ -864,6 +864,12 @@ Suggest a meaningful conventional commit message.
 
 Do not commit or push without the developer's explicit approval.
 
+Git commit rules:
+
+- Do not automatically add Claude as a co-author.
+- Use the developer's configured Git identity as the commit author.
+- Do not add `Co-authored-by` trailers unless the developer explicitly requests them.
+
 ### Step 9 — Progress
 
 Update relevant documentation and roadmap progress.
@@ -895,11 +901,11 @@ Status as of 2026-12-23 (see `docs/implementation-roadmap.md` for progress):
 - Repository: Git, npm workspaces, ESLint and Prettier configured; hosted on GitHub (public).
 - Research proposal: Kept locally at `docs/research-proposal.pdf` and ignored by Git, because it contains personal details.
 - Frontend: Not implemented.
-- Backend: Not implemented.
+- Backend: Basic Express application only; no endpoints yet.
 - Database: Not configured.
 - Detection modules: Not implemented.
 - Sandbox: Not implemented.
-- Testing: Not implemented.
+- Testing: Jest and Supertest set up for the server.
 - Deployment: Not configured.
 
 Do not mark features as completed unless they have actually been implemented and tested.
