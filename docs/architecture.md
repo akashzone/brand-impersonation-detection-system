@@ -1,0 +1,116 @@
+# Architecture
+
+This document describes the planned design. Nothing here has been built yet. The reasons behind each choice are in the [decision records](decisions/README.md).
+
+## Overview
+
+```mermaid
+flowchart TD
+    B[Browser: React app] -->|submit, then poll| API[API process: Express]
+    API -->|report record| DB[(PostgreSQL)]
+    API -->|job with report ID| Q[(Redis queue)]
+    Q --> W[Worker process]
+    W --> DB
+    W -->|fixed services only| EXT[Gemini, VirusTotal, Safe Browsing, RDAP]
+    W -->|narrow internal interface| S[Sandbox: Playwright]
+    S --> P[Egress proxy: blocks internal addresses]
+    P --> NET((Internet))
+```
+
+| Part | Job | Must never |
+|---|---|---|
+| React app | Collect input, show progress and reports | Hold API keys or calculate the score |
+| API process | Validate requests, save reports, queue jobs | Run slow analysis or open submitted URLs |
+| Worker process | Run the modules, score, save results | Open submitted URLs or control Docker |
+| Sandbox | Open suspicious pages in isolation | Hold secrets, or reach PostgreSQL or Redis |
+| Egress proxy | Allow only public internet addresses | Forward traffic to internal addresses |
+
+## What happens to a message
+
+1. The API validates the input, creates a report and answers `202 Accepted` with a report ID.
+2. The worker picks up the job. M1 extracts names, links, senders and filenames, and scores the text.
+3. M2, M3, M4 and M5 run in parallel on what M1 found.
+4. If M4 found new final domains or downloaded files, M2, M3 and M5 check those too.
+5. The scoring engine calculates the score, chooses the tier and then applies any community escalation.
+6. The worker saves the report and deletes the screenshot and raw message.
+7. The browser, which has been polling, shows the report.
+
+If one module fails, the others still finish. The report then says the analysis is incomplete.
+
+## Detection modules
+
+Each module separates collecting facts from scoring them ([ADR-002](decisions/002-separate-collect-and-score.md)):
+
+```
+collect(input)       → observations   network or file work, timestamped
+score(observations)  → module result  pure calculation, repeatable
+```
+
+A module result contains the module name, score (0–100), status, evidence, explanation, observations and timestamp.
+
+| Status | Meaning |
+|---|---|
+| APPLIED | The module ran normally |
+| NOT_APPLICABLE | There was nothing to check, such as no link |
+| UNAVAILABLE | A service was down or its quota was used up |
+| INCONCLUSIVE | It ran but couldn't reach a reliable answer |
+| FAILED | An unexpected error occurred |
+
+## Scoring
+
+```
+risk = 0.35 × M2 + 0.30 × M3 + 0.20 × M4 + 0.15 × M1
+```
+
+1. Calculate the weighted score. A module without a score counts as 0, and weights never change.
+2. Round half up to a whole number.
+3. Choose the tier: 0–33 UNVERIFIED, 34–66 CAUTION, 67–100 HIGH_RISK.
+4. Apply community escalation. One published match raises the tier by one level. Three or more independent reports set it to HIGH_RISK. Escalation never lowers a tier or changes the number.
+
+The scoring code doesn't use Express, the database or the network, so the evaluation can replay it on saved results.
+
+### Known scoring limits
+
+The fixed weights put a ceiling on some kinds of message. These follow directly from the formula, before any community escalation:
+
+| Situation | Highest possible score | Highest possible tier |
+|---|---|---|
+| M2 scores 0, every other module scores 100 | 65 | CAUTION |
+| Newly registered sender domain, no link or attachment | 45 | CAUTION |
+| Free-mail sender (such as Gmail) claiming to be a brand, no link or attachment | 30 | UNVERIFIED |
+| Text only, no sender or link | 15 | UNVERIFIED |
+
+Two consequences matter:
+
+- **A brand-new phishing site can't reach HIGH_RISK** unless M2 also scores something, for example because of a risky file type.
+- **An advance-fee scam sent from a free-mail address without a link always stays UNVERIFIED.** Advance-fee scams are one of the project's dataset labels, so this will reduce measured recall.
+
+We keep the proposal's formula. The proposal expects lower scores for messages without links (§4.3.2) and treats renormalising the weights as an evaluation question. The evaluation should measure both effects, and the interface should explain them.
+
+## Planned folder structure
+
+Folders are created only when their phase starts.
+
+```
+client/              React app (Phase 10)
+server/
+  prisma/            database schema and migrations
+  src/
+    app.js           Express app, without starting a server
+    server.js        starts the API
+    worker.js        starts the worker
+    config/          validated environment settings
+    api/             routes, controllers, middleware, schemas
+    services/        business logic
+    scoring/         formula, tiers, escalation (pure)
+    modules/         m1-extraction … m5-community
+    jobs/            queues and job processors
+    lib/             errors, logger, URL and domain helpers
+  tests/             unit, integration, security
+sandbox/             Playwright service and egress proxy (Phase 8)
+shared/              brand list and constants, as JSON
+evaluation/          Python research harness (Phase 11)
+docs/
+```
+
+Files in `shared/` are JSON so that both the CommonJS server and the ES-module client can read them.

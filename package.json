@@ -1,0 +1,12 @@
+{
+  "name": "brand-impersonation-detection-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Explainable risk analysis of brand collaboration messages for independent content creators",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "server"
+  ]
+}

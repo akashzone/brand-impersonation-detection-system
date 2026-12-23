@@ -1,0 +1,60 @@
+# Brand Impersonation Detection System
+
+A web application that helps independent content creators check whether a brand collaboration message shows signs of fraud, phishing or impersonation.
+
+A creator pastes a message or uploads a screenshot. The system checks it with several independent signals and returns a risk report that shows the evidence behind the score.
+
+> **Status:** the repository is set up and no application code exists yet. See the [roadmap](docs/implementation-roadmap.md) for current progress.
+
+## What it checks
+
+| Module | Checks | Weight |
+|---|---|---|
+| M1 Text analysis | Payment requests, urgency, requests for sensitive data | 15% |
+| M2 Link and file reputation | VirusTotal, Google Safe Browsing, risky file types | 35% |
+| M3 Domain analysis | Domain age, lookalike domains | 30% |
+| M4 Sandboxed webpage | Login forms, redirects, downloads, brand mismatch | 20% |
+| M5 Community database | Moderated reports from other creators | Can raise the tier after scoring |
+
+## What the result means
+
+| Tier | Score | Meaning |
+|---|---|---|
+| UNVERIFIED | 0–33 | No indicators found. This does not verify the message or the sender. |
+| CAUTION | 34–66 | Some warning signs were found. |
+| HIGH_RISK | 67–100 | Strong warning signs were found. |
+
+The system never says that an offer is safe. An AI model helps to extract names and links from the message, but fixed rules decide the score.
+
+## What it doesn't do
+
+- No user accounts for creators
+- No access to Instagram, Meta or anyone's inbox
+- No automatic blocking or reporting of accounts
+- No judgement on whether a deal is genuine or fair
+- English messages only, for now
+
+## Setup
+
+You need Node.js 22 or later. From the project root, run:
+
+```
+npm install
+```
+
+This links the `server` workspace. There is nothing to start yet; more steps are added as Phase 1 continues.
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Roadmap and progress](docs/implementation-roadmap.md)
+- [Security design](docs/security-design.md)
+- [Decision records](docs/decisions/README.md)
+
+The design follows an academic research proposal. It contains personal details, so it is kept out of this repository.
+
+The database design and API documentation will be added in Phase 3, when there is something to describe.
+
+## Use of third-party services
+
+This is an academic research prototype. The free VirusTotal and Google Safe Browsing APIs are limited to non-commercial use. Check their current terms before any other use.

@@ -1,0 +1,10 @@
+# Store and check out text files with LF line endings on every system.
+# Windows CRLF endings would break shell scripts inside Linux containers.
+* text=auto eol=lf
+
+# Never change the bytes of these files
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary

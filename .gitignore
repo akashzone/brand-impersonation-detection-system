@@ -1,0 +1,33 @@
+# Installed packages (recreated by npm install)
+node_modules/
+
+# Secrets: ignore every env file except the placeholder template
+.env
+.env.*
+!.env.example
+
+# Build and test output
+dist/
+coverage/
+playwright-report/
+test-results/
+
+# Logs
+*.log
+
+# Python (evaluation harness, Phase 11)
+__pycache__/
+.venv/
+
+# Research messages and labels: volunteer data must never be committed
+/evaluation/data/
+
+# Research proposal: contains personal details, kept on the local machine only
+/docs/research-proposal.pdf
+
+# Editor, OS and local tool settings
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
