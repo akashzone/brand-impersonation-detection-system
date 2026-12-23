@@ -42,13 +42,23 @@ You need Node.js 22.13 or later in the 22 series, or Node.js 24 or later. From t
 npm install
 ```
 
-This installs the development tools and links the `server` workspace. Then start the API:
+This installs the development tools and links the `server` workspace. Copy `server/.env.example` to `server/.env`, and change the values if you need to. Then start the API:
 
 ```
 npm run dev
 ```
 
-It listens on http://127.0.0.1:3000 and restarts when you change a file. It has no endpoints yet, so every address answers 404. Press Ctrl+C to stop it.
+It listens on http://127.0.0.1:3000 by default and restarts when you change a file. It has no endpoints yet, so every address answers 404. Press Ctrl+C to stop it.
+
+### Settings
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `NODE_ENV` | `production` | `development`, `test` or `production` |
+| `HOST` | `127.0.0.1` | Address to listen on; the default accepts connections from your computer only |
+| `PORT` | `3000` | Port to listen on, from 1 to 65535 |
+
+The API checks these when it starts. If one is wrong, it stops and tells you which. A variable set in your terminal takes priority over the same one in `server/.env`.
 
 ### Commands
 

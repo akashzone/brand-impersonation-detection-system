@@ -1,0 +1,53 @@
+const { loadEnv } = require('../../../src/config/env');
+
+describe('loadEnv', () => {
+  it('uses safe defaults when nothing is set', () => {
+    expect(loadEnv({})).toEqual({ NODE_ENV: 'production', HOST: '127.0.0.1', PORT: 3000 });
+  });
+
+  it('reads the given values and converts the port to a number', () => {
+    const env = loadEnv({ NODE_ENV: 'development', HOST: '0.0.0.0', PORT: '8080' });
+
+    expect(env).toEqual({ NODE_ENV: 'development', HOST: '0.0.0.0', PORT: 8080 });
+  });
+
+  it.each(['1', '65535'])('accepts the port %s', (port) => {
+    expect(loadEnv({ PORT: port }).PORT).toBe(Number(port));
+  });
+
+  it.each(['', '0', '65536', '-1', '3000.5', '0x50', 'abc', '3000 '])(
+    'rejects the port "%s"',
+    (port) => {
+      expect(() => loadEnv({ PORT: port })).toThrow('PORT must be a whole number');
+    },
+  );
+
+  it('rejects an unknown NODE_ENV', () => {
+    expect(() => loadEnv({ NODE_ENV: 'prod' })).toThrow('NODE_ENV must be development');
+  });
+
+  it('rejects a blank HOST', () => {
+    expect(() => loadEnv({ HOST: '  ' })).toThrow('HOST must not be empty');
+  });
+
+  it('reports every problem in one error', () => {
+    const load = () => loadEnv({ NODE_ENV: 'prod', HOST: '', PORT: 'abc' });
+
+    expect(load).toThrow(/NODE_ENV[^]*HOST[^]*PORT/);
+  });
+
+  it('does not show the rejected value, which could be a secret', () => {
+    const load = () => loadEnv({ NODE_ENV: 'secret-one', PORT: 'secret-two' });
+
+    expect(load).toThrow('Invalid environment settings');
+    expect(load).not.toThrow(/secret/);
+  });
+
+  it('leaves out variables that are not in the schema', () => {
+    expect(loadEnv({ PATH: '/usr/bin' })).not.toHaveProperty('PATH');
+  });
+
+  it('returns settings that cannot be changed', () => {
+    expect(Object.isFrozen(loadEnv({}))).toBe(true);
+  });
+});

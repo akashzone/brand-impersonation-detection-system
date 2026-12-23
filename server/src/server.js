@@ -1,10 +1,19 @@
 const { createApp } = require('./app');
+const { loadEnv } = require('./config/env');
 
-// Only this computer can connect. Reading settings from validated environment
-// variables is the next Phase 1 task.
-const HOST = '127.0.0.1';
-const PORT = 3000;
 const SHUTDOWN_TIMEOUT_MS = 10_000;
+
+// Stop straight away if a setting is wrong, instead of failing later.
+function loadEnvOrExit() {
+  try {
+    return loadEnv();
+  } catch (error) {
+    console.error(error.message);
+    process.exit(1);
+  }
+}
+
+const { HOST, PORT } = loadEnvOrExit();
 
 const server = createApp().listen(PORT, HOST, (error) => {
   // Express 5 also calls this when starting fails, e.g. if the port is in use.
