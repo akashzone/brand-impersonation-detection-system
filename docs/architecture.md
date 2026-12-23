@@ -1,6 +1,6 @@
 # Architecture
 
-This document describes the planned design. So far, only the basic API and its error responses have been built. The reasons behind each choice are in the [decision records](decisions/README.md).
+This document describes the planned design. So far, only the basic API, its error responses and its request protections have been built. The reasons behind each choice are in the [decision records](decisions/README.md).
 
 ## Overview
 

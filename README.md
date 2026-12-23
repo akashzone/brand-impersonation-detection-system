@@ -57,6 +57,7 @@ It listens on http://127.0.0.1:3000 by default and restarts when you change a fi
 | `NODE_ENV` | `production` | `development`, `test` or `production` |
 | `HOST` | `127.0.0.1` | Address to listen on; the default accepts connections from your computer only |
 | `PORT` | `3000` | Port to listen on, from 1 to 65535 |
+| `CLIENT_ORIGIN` | `http://localhost:5173` | Address of the frontend, without a slash at the end; no other website can read API responses in a browser |
 
 The API checks these when it starts. If one is wrong, it stops and tells you which. A variable set in your terminal takes priority over the same one in `server/.env`.
 

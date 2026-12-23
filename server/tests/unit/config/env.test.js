@@ -2,13 +2,28 @@ const { loadEnv } = require('../../../src/config/env');
 
 describe('loadEnv', () => {
   it('uses safe defaults when nothing is set', () => {
-    expect(loadEnv({})).toEqual({ NODE_ENV: 'production', HOST: '127.0.0.1', PORT: 3000 });
+    expect(loadEnv({})).toEqual({
+      NODE_ENV: 'production',
+      HOST: '127.0.0.1',
+      PORT: 3000,
+      CLIENT_ORIGIN: 'http://localhost:5173',
+    });
   });
 
   it('reads the given values and converts the port to a number', () => {
-    const env = loadEnv({ NODE_ENV: 'development', HOST: '0.0.0.0', PORT: '8080' });
+    const env = loadEnv({
+      NODE_ENV: 'development',
+      HOST: '0.0.0.0',
+      PORT: '8080',
+      CLIENT_ORIGIN: 'https://example.com',
+    });
 
-    expect(env).toEqual({ NODE_ENV: 'development', HOST: '0.0.0.0', PORT: 8080 });
+    expect(env).toEqual({
+      NODE_ENV: 'development',
+      HOST: '0.0.0.0',
+      PORT: 8080,
+      CLIENT_ORIGIN: 'https://example.com',
+    });
   });
 
   it.each(['1', '65535'])('accepts the port %s', (port) => {
@@ -28,6 +43,19 @@ describe('loadEnv', () => {
 
   it('rejects a blank HOST', () => {
     expect(() => loadEnv({ HOST: '  ' })).toThrow('HOST must not be empty');
+  });
+
+  it.each([
+    '',
+    '*',
+    'null',
+    'localhost:5173',
+    'http://localhost:5173/',
+    'https://example.com/app',
+    'https://user:pass@example.com',
+    'ftp://example.com',
+  ])('rejects the client origin "%s"', (origin) => {
+    expect(() => loadEnv({ CLIENT_ORIGIN: origin })).toThrow('CLIENT_ORIGIN must be a web address');
   });
 
   it('reports every problem in one error', () => {

@@ -1,6 +1,16 @@
 # Security design
 
-This document lists what we protect against and how. All controls are **planned**; none has been built or tested yet. The detailed sandbox design is written and approved at the start of Phase 8, before any submitted URL is opened.
+This document lists what we protect against and how. The controls in the first table below are built and tested. Everything else is **planned**. The detailed sandbox design is written and approved at the start of Phase 8, before any submitted URL is opened.
+
+## Built so far
+
+| Control | What it does | What it doesn't do |
+|---|---|---|
+| Security headers | Tell browsers not to guess file types, load content from API responses or show them inside another page | Protect against anything that isn't a browser |
+| CORS | Lets only our frontend read API responses in a browser | Block requests: other tools, and simple requests from other websites, still reach the API |
+| Request size limit | Refuses JSON bodies over 100 KB, measured after decompression | Limit how many requests someone sends; rate limiting comes in Phase 3 |
+| Error handling | Never sends internal details to visitors | Hide sensitive values in logs; the structured logger will do that |
+| Settings check | Stops the API at startup if a setting is wrong, without printing its value | Check that a secret is strong |
 
 ## Trust zones
 

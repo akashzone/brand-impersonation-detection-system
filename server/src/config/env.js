@@ -10,6 +10,12 @@ const portSchema = z
   .transform(Number)
   .refine((port) => port >= 1 && port <= 65535, PORT_MESSAGE);
 
+// Browsers send an origin as protocol, host and port only. An extra slash or
+// path would never match, and CORS would fail in a way that is hard to trace.
+function isWebOrigin(value) {
+  return /^https?:/.test(value) && URL.canParse(value) && new URL(value).origin === value;
+}
+
 const envSchema = z.object({
   // If this is forgotten, we get the strict production behaviour, not the
   // development behaviour that shows internal details.
@@ -21,6 +27,12 @@ const envSchema = z.object({
   HOST: z.string().trim().min(1, 'must not be empty').default('127.0.0.1'),
 
   PORT: portSchema.default(3000),
+
+  // The address of our frontend. Port 5173 is what Vite uses by default.
+  CLIENT_ORIGIN: z
+    .string()
+    .refine(isWebOrigin, 'must be a web address without a path, such as http://localhost:5173')
+    .default('http://localhost:5173'),
 });
 
 // Checks the settings and returns them with the right types. Throws one error

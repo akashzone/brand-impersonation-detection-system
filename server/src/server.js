@@ -13,9 +13,9 @@ function loadEnvOrExit() {
   }
 }
 
-const { HOST, PORT } = loadEnvOrExit();
+const { HOST, PORT, CLIENT_ORIGIN } = loadEnvOrExit();
 
-const server = createApp().listen(PORT, HOST, (error) => {
+const server = createApp({ clientOrigin: CLIENT_ORIGIN }).listen(PORT, HOST, (error) => {
   // Express 5 also calls this when starting fails, e.g. if the port is in use.
   if (error) {
     console.error(`Could not start the API: ${error.message}`);
