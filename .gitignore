@@ -21,6 +21,7 @@ __pycache__/
 
 # Research messages and labels: volunteer data must never be committed
 /evaluation/data/
+/evaluation/results/
 
 # Research proposal: contains personal details, kept on the local machine only
 /docs/research-proposal.pdf

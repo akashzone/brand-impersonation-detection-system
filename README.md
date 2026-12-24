@@ -114,7 +114,7 @@ Logs are written to the terminal, one JSON object per line. Every response has a
 | `npm run test:e2e` | Tests the whole application in a real browser; needs the local services |
 | `npm run db:deploy` | Creates or updates the database tables |
 | `npm start` | Starts the API without watching for changes |
-| `npm test` | Runs the server tests that don't need PostgreSQL or Redis |
+| `npm test` | Runs the tests that don't need PostgreSQL or Redis |
 | `npm run test:db` | Runs the tests that need PostgreSQL and Redis; start the services first |
 | `npm run db:migrate` | Updates the database after a change to `server/prisma/schema.prisma` |
 | `npm run lint` | Reports likely mistakes |
@@ -124,7 +124,7 @@ Logs are written to the terminal, one JSON object per line. Every response has a
 
 ### Automatic checks
 
-GitHub Actions runs [these checks](.github/workflows/ci.yml) after every push to `main` and on every pull request: lint, format, both sets of tests, and a real start of the API, on Node.js 22 and 24. A separate job fails if a package used by the application has a known high-severity vulnerability.
+GitHub Actions runs [these checks](.github/workflows/ci.yml) after every push to `main` and on every pull request: lint, format, all tests, and a real start of the API, on Node.js 22 and 24. Separate jobs attack the sandbox and test the evaluation. Another job fails if a package used by the application has a known high-severity vulnerability.
 
 ### Local services
 
@@ -143,6 +143,8 @@ Only your computer can connect to them. The ports differ from the usual 5432 and
 - [Decision records](docs/decisions/README.md)
 - [Database design](docs/database-design.md)
 - [API documentation](docs/api-documentation.md)
+- [Evaluation](evaluation/README.md)
+- [Demonstration](docs/demonstration.md)
 
 The design follows an academic research proposal. It contains personal details, so it is kept out of this repository.
 

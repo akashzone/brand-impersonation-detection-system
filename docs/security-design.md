@@ -1,8 +1,8 @@
 # Security design
 
-This document lists what we protect against and how. The controls in the first table below are built and tested. Everything else is **planned**. The detailed sandbox design is written and approved at the start of Phase 8, before any submitted URL is opened.
+This document lists what we protect against and how. All controls below are built and tested. The application has not been deployed; the [last section](#before-a-public-deployment) lists what that would need.
 
-## Built so far
+## Controls
 
 | Control | What it does | What it doesn't do |
 |---|---|---|
@@ -41,7 +41,7 @@ This document lists what we protect against and how. The controls in the first t
 | Trusted | API, worker, scoring engine, PostgreSQL, Redis | Holds secrets and never opens submitted URLs |
 | Isolated | Sandbox and egress proxy | Assume it could be compromised; give it no secrets and no route inside |
 
-## Threats and planned controls
+## Threats
 
 | Threat | Example | Main controls | Phase | Remaining risk |
 |---|---|---|---|---|
@@ -82,4 +82,23 @@ These are worth checking in every code review:
 
 ## Security tests
 
-Phase 8 starts with an attack test suite that must pass before any page analysis is built. It covers private and metadata addresses, IPv6, unusual address formats (decimal and octal), DNS rebinding, redirects to internal addresses, and schemes such as `file://`. The **network layer** must block these, not only a check in the application code.
+`npm run test:sandbox` attacks the real containers. It covers private and metadata addresses, IPv6, unusual address formats (decimal and octal), DNS rebinding, redirects to internal addresses, and schemes such as `file://`. The **network layer** must block these, not only a check in the application code.
+
+## Review of 2026-12-24
+
+The author of the code read the riskiest parts again: links and addresses, the sandbox, sign-in, share links, and what is stored and logged. This does not replace a review by someone else.
+
+| Finding | Result |
+|---|---|
+| New share links could extend the life of a report again and again | Fixed: no report is kept longer than 8 days |
+| Development tools (Jest) use a package with a moderate warning | Accepted: it is not part of the application |
+| The health endpoint has no request limit | Accepted for local use; limit it in the web server |
+
+## Before a public deployment
+
+- HTTPS, with a web server that serves `client/dist`, passes `/api` on, and sends `frame-ancestors 'none'`.
+- `TRUSTED_PROXIES`, `CLIENT_ORIGIN` and `SOURCE_HASH_SECRET` set correctly.
+- Passwords for PostgreSQL and Redis, and encrypted backups that respect the retention periods.
+- The sandbox on a separate computer, with regular image updates.
+- A legal check of the community reports, and of the terms of Gemini, VirusTotal and Safe Browsing.
+- A security test by someone who didn't write the code.

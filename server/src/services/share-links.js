@@ -4,6 +4,7 @@ const { WITH_RESULTS, toPublicReport } = require('./reports');
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_LINKS = 10;
+const MAX_DAYS = 7;
 
 const hashToken = (token) => createHash('sha256').update(token).digest('hex');
 
@@ -25,7 +26,7 @@ function createShareService({ database, retentionHours = 24, now = () => new Dat
     async create(reportId, days) {
       const report = await database.analysisReport.findFirst({
         where: { id: reportId, status: 'COMPLETED', expiresAt: { gt: now() } },
-        select: { expiresAt: true, _count: { select: { shareLinks: true } } },
+        select: { createdAt: true, expiresAt: true, _count: { select: { shareLinks: true } } },
       });
       if (!report) throw new AppError(404, 'REPORT_NOT_FOUND', 'This report does not exist.');
       if (report._count.shareLinks >= MAX_LINKS) {
@@ -35,7 +36,10 @@ function createShareService({ database, retentionHours = 24, now = () => new Dat
       // 256 random bits can't be guessed. Only the hash is stored, so a copy of
       // the database doesn't contain working links.
       const token = randomBytes(32).toString('base64url');
-      const expiresAt = new Date(now().getTime() + days * DAY_MS);
+      // New links must not keep a report alive forever.
+      const latest =
+        report.createdAt.getTime() + retentionHours * 60 * 60 * 1000 + MAX_DAYS * DAY_MS;
+      const expiresAt = new Date(Math.min(now().getTime() + days * DAY_MS, latest));
       await database.$transaction([
         database.reportShareLink.create({
           data: { reportId, tokenHash: hashToken(token), expiresAt },

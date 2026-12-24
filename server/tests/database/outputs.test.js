@@ -97,6 +97,16 @@ describe('report outputs', () => {
     expect(after.expiresAt.getTime() - Date.now()).toBeLessThan(24 * HOUR_MS + 1000);
   });
 
+  it('cannot be kept forever by making new links', async () => {
+    const createdAt = new Date(Date.now() - 5 * 24 * HOUR_MS);
+    await database.analysisReport.update({ where: { id }, data: { createdAt } });
+
+    const { expiresAt } = (await share(7)).body;
+
+    // One day as usual and seven days for sharing, counted from the creation.
+    expect(new Date(expiresAt).getTime()).toBe(createdAt.getTime() + 8 * 24 * HOUR_MS);
+  });
+
   it('gives the same answer for wrong, expired and revoked links', async () => {
     const wrong = await readShared('a'.repeat(43));
     const { token } = (await share(1)).body;

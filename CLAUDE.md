@@ -897,20 +897,21 @@ Stop and wait for the developer to approve moving to the next implementation ste
 
 ## 17. Current Project Status
 
-Status as of 2026-12-23 (see `docs/implementation-roadmap.md` for progress):
+Status as of 2026-12-24 (see `docs/implementation-roadmap.md` for progress):
 
 - Planning documents: Written and approved.
 - Repository: Git, npm workspaces, ESLint and Prettier configured; hosted on GitHub (public).
 - Research proposal: Kept locally at `docs/research-proposal.pdf` and ignored by Git, because it contains personal details.
 - Frontend: React website in `client/` with message and screenshot forms, progress, report, sharing, community reports and moderation. Tested with Vitest and with Playwright on a computer and a phone size.
-- Backend: Basic Express application with validated environment settings, central error handling, security headers, CORS, request size limits, structured logging, rate limiting, and health, analysis and report endpoints. A separate worker runs the analysis pipeline through BullMQ.
+- Backend: Express API with health, analysis, report, sharing, community and moderation endpoints. A separate worker runs the analysis pipeline through BullMQ.
 - Database: tables for reports, temporary inputs, module results, evidence and audit logs. PostgreSQL and Redis run locally through Docker Compose; accessed through Prisma 7.
 - Scoring engine: Module result contract, weighted formula, tiers, domain combination rule, community escalation, completeness flag and explanations implemented and tested.
 - Detection modules: M1 (text rules, screenshot OCR, optional Gemini extraction) implemented and tested with mocks; not yet tried with a real Gemini key. M3 (RDAP age, imitation rules, brand list) implemented and tested; the brand list in `shared/brands.json` still needs checking by hand. M2 (Safe Browsing, VirusTotal, file types, cache, quota) implemented and tested with mocks; not yet tried with real keys. M5 (community reports, moderator sign-in, review workflow, corrections, escalation) implemented and tested. M4 (page rules, screenshots, cloaking check) implemented and tested.
 - Report outputs: PDF export, expiring share links, deletion on request and a clean-up job implemented and tested.
 - Sandbox: `sandbox/` holds the browser container and the egress proxy, with attack tests and page tests against real containers (`npm run test:sandbox`). See ADR-019.
-- Testing: Jest and Supertest set up for the server; GitHub Actions runs all checks on every push.
-- Deployment: Not configured.
+- Testing: Jest and Supertest for the server and sandbox, Vitest and Playwright for the website, unittest for the evaluation; GitHub Actions runs all checks on every push.
+- Evaluation: snapshot and export scripts in `server/evaluation/` and Python programs in `evaluation/` implemented and tested with invented data. No real message has been evaluated yet; that needs ethics approval, consent and API keys.
+- Deployment: Not configured. See the last section of `docs/security-design.md`.
 
 Do not mark features as completed unless they have actually been implemented and tested.
 

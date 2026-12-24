@@ -39,7 +39,9 @@
     "test:sandbox": "npm run test:container -w impersonation-sandbox",
     "dev:client": "npm run dev -w client",
     "build": "npm run build -w client",
-    "test:e2e": "npm run test:e2e -w client"
+    "test:e2e": "npm run test:e2e -w client",
+    "evaluation:snapshot": "npm run evaluation:snapshot -w server --",
+    "evaluation:export": "npm run evaluation:export -w server"
   },
   "overrides": {
     "@prisma/config": {

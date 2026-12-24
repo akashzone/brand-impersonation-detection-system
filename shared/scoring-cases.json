@@ -1,0 +1,1058 @@
+[
+  {
+    "scores": { "M1": 55, "M2": 11, "M3": 6, "M4": 98 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 7,
+    "score": 34,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 48, "M2": 4, "M3": 59, "M4": 36 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 34,
+    "tier": "CAUTION",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 38, "M2": 0, "M3": 92, "M4": 1 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 3,
+    "score": 34,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 29, "M2": 13, "M3": 60, "M4": 33 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 7,
+    "score": 34,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 33, "M2": 25, "M3": 56, "M4": 15 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 34,
+    "tier": "CAUTION",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 93, "M2": 51, "M3": 26, "M4": 19 },
+    "weights": { "M1": 5, "M2": 25, "M3": 40, "M4": 30 },
+    "reports": 2,
+    "score": 34,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 65, "M2": 39, "M3": 8, "M4": 45 },
+    "weights": { "M1": 10, "M2": 40, "M3": 30, "M4": 20 },
+    "reports": 7,
+    "score": 34,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 79, "M2": 74, "M3": 9, "M4": 84 },
+    "weights": { "M1": 25, "M2": 5, "M3": 65, "M4": 5 },
+    "reports": 0,
+    "score": 34,
+    "tier": "CAUTION",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 40, "M2": 54, "M3": 80, "M4": 88 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 67,
+    "tier": "HIGH_RISK",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 46, "M2": 48, "M3": 84, "M4": 88 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 67,
+    "tier": "HIGH_RISK",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 27, "M2": 81, "M3": 91, "M4": 34 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 7,
+    "score": 67,
+    "tier": "HIGH_RISK",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 40, "M2": 66, "M3": 92, "M4": 49 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 67,
+    "tier": "HIGH_RISK",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 87, "M2": 91, "M3": 60, "M4": 18 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 3,
+    "score": 67,
+    "tier": "HIGH_RISK",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 59, "M2": 81, "M3": 51, "M4": 86 },
+    "weights": { "M1": 50, "M2": 15, "M3": 15, "M4": 20 },
+    "reports": 1,
+    "score": 67,
+    "tier": "HIGH_RISK",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 99, "M2": 0, "M3": 43, "M4": 63 },
+    "weights": { "M1": 30, "M2": 10, "M3": 5, "M4": 55 },
+    "reports": 0,
+    "score": 67,
+    "tier": "HIGH_RISK",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 89, "M2": 49, "M3": 8, "M4": 82 },
+    "weights": { "M1": 20, "M2": 40, "M3": 5, "M4": 35 },
+    "reports": 7,
+    "score": 67,
+    "tier": "HIGH_RISK",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 11, "M2": 27, "M3": 13, "M4": 90 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 33,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 33, "M2": 67, "M3": 10, "M4": 8 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 7,
+    "score": 33,
+    "tier": "UNVERIFIED",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 5, "M2": 39, "M3": 32, "M4": 45 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 33,
+    "tier": "UNVERIFIED",
+    "finalTier": "UNVERIFIED"
+  },
+  {
+    "scores": { "M1": 16, "M2": 38, "M3": 37, "M4": 31 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 7,
+    "score": 33,
+    "tier": "UNVERIFIED",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 17, "M2": 57, "M3": 21, "M4": 21 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 33,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 2, "M2": 68, "M3": 12, "M4": 70 },
+    "weights": { "M1": 20, "M2": 10, "M3": 40, "M4": 30 },
+    "reports": 1,
+    "score": 33,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 57, "M2": 35, "M3": 17, "M4": 91 },
+    "weights": { "M1": 15, "M2": 35, "M3": 45, "M4": 5 },
+    "reports": 7,
+    "score": 33,
+    "tier": "UNVERIFIED",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 83, "M2": 63, "M3": 5, "M4": 72 },
+    "weights": { "M1": 15, "M2": 5, "M3": 60, "M4": 20 },
+    "reports": 0,
+    "score": 33,
+    "tier": "UNVERIFIED",
+    "finalTier": "UNVERIFIED"
+  },
+  {
+    "scores": { "M1": 27, "M2": 55, "M3": 9, "M4": 40 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 34,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 14, "M2": 42, "M3": 0, "M4": 86 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 3,
+    "score": 34,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 2, "M2": 44, "M3": 53, "M4": 12 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 34,
+    "tier": "CAUTION",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 43, "M2": 9, "M3": 68, "M4": 20 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 7,
+    "score": 34,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 32, "M2": 44, "M3": 12, "M4": 51 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 34,
+    "tier": "CAUTION",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 7, "M2": 55, "M3": 33, "M4": 69 },
+    "weights": { "M1": 20, "M2": 20, "M3": 55, "M4": 5 },
+    "reports": 2,
+    "score": 34,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 28, "M2": 12, "M3": 56, "M4": 36 },
+    "weights": { "M1": 20, "M2": 35, "M3": 40, "M4": 5 },
+    "reports": 2,
+    "score": 34,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 13, "M2": 9, "M3": 95, "M4": 26 },
+    "weights": { "M1": 25, "M2": 15, "M3": 20, "M4": 40 },
+    "reports": 0,
+    "score": 34,
+    "tier": "CAUTION",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 52, "M2": 60, "M3": 60, "M4": 96 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 66,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 28, "M2": 76, "M3": 80, "M4": 56 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 7,
+    "score": 66,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 23, "M2": 95, "M3": 59, "M4": 58 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 7,
+    "score": 66,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 41, "M2": 95, "M3": 64, "M4": 37 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 66,
+    "tier": "CAUTION",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 20, "M2": 86, "M3": 91, "M4": 28 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 7,
+    "score": 66,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 64, "M2": 58, "M3": 71, "M4": 65 },
+    "weights": { "M1": 5, "M2": 15, "M3": 35, "M4": 45 },
+    "reports": 0,
+    "score": 66,
+    "tier": "CAUTION",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 79, "M2": 69, "M3": 86, "M4": 3 },
+    "weights": { "M1": 35, "M2": 30, "M3": 20, "M4": 15 },
+    "reports": 0,
+    "score": 66,
+    "tier": "CAUTION",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 8, "M2": 75, "M3": 67, "M4": 82 },
+    "weights": { "M1": 5, "M2": 15, "M3": 75, "M4": 5 },
+    "reports": 3,
+    "score": 66,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 72, "M2": 76, "M3": 96, "M4": 4 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 67,
+    "tier": "HIGH_RISK",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 88, "M2": 20, "M3": 98, "M4": 87 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 7,
+    "score": 67,
+    "tier": "HIGH_RISK",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 29, "M2": 55, "M3": 100, "M4": 67 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 67,
+    "tier": "HIGH_RISK",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 56, "M2": 74, "M3": 73, "M4": 54 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 3,
+    "score": 67,
+    "tier": "HIGH_RISK",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 25, "M2": 73, "M3": 63, "M4": 94 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 3,
+    "score": 67,
+    "tier": "HIGH_RISK",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 96, "M2": 10, "M3": 54, "M4": 69 },
+    "weights": { "M1": 20, "M2": 10, "M3": 10, "M4": 60 },
+    "reports": 0,
+    "score": 67,
+    "tier": "HIGH_RISK",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 59, "M2": 73, "M3": 48, "M4": 91 },
+    "weights": { "M1": 10, "M2": 20, "M3": 40, "M4": 30 },
+    "reports": 3,
+    "score": 67,
+    "tier": "HIGH_RISK",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 72, "M2": 65, "M3": 90, "M4": 60 },
+    "weights": { "M1": 25, "M2": 50, "M3": 5, "M4": 20 },
+    "reports": 2,
+    "score": 67,
+    "tier": "HIGH_RISK",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": null, "M2": 100, "M3": null, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 35,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 20, "M2": 100, "M3": null, "M4": 0 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 38,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 0, "M2": null, "M3": 100, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 30,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 62, "M2": 69, "M3": null, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 33,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": null, "M2": 100, "M3": null, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 35,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 0, "M2": null, "M3": 100, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 3,
+    "score": 30,
+    "tier": "UNVERIFIED",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 0, "M2": 100, "M3": 0, "M4": 0 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 3,
+    "score": 35,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 100, "M2": 100, "M3": 100, "M4": 100 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 100,
+    "tier": "HIGH_RISK",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": null, "M2": null, "M3": 100, "M4": 64 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 43,
+    "tier": "CAUTION",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 0, "M2": 100, "M3": 0, "M4": 100 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 55,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 0, "M2": 70, "M3": 0, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 25,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 0, "M2": 37, "M3": null, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 3,
+    "score": 13,
+    "tier": "UNVERIFIED",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": null, "M2": 0, "M3": 45, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 14,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 80, "M2": 70, "M3": 100, "M4": 83 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 83,
+    "tier": "HIGH_RISK",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 0, "M2": null, "M3": 51, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 3,
+    "score": 15,
+    "tier": "UNVERIFIED",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": null, "M2": 0, "M3": 33, "M4": 13 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 3,
+    "score": 13,
+    "tier": "UNVERIFIED",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 91, "M2": 41, "M3": 100, "M4": 0 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 58,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 100, "M2": 100, "M3": 100, "M4": 100 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 100,
+    "tier": "HIGH_RISK",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 38, "M2": 100, "M3": null, "M4": 35 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 3,
+    "score": 48,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 100, "M2": 0, "M3": 100, "M4": 91 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 3,
+    "score": 63,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 100, "M2": 14, "M3": 100, "M4": 0 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 50,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 0, "M2": 0, "M3": 0, "M4": 100 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 20,
+    "tier": "UNVERIFIED",
+    "finalTier": "UNVERIFIED"
+  },
+  {
+    "scores": { "M1": 9, "M2": 54, "M3": null, "M4": 46 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 29,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": null, "M2": 11, "M3": null, "M4": 100 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 24,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 100, "M2": 0, "M3": null, "M4": 0 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 15,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 0, "M2": null, "M3": 0, "M4": 100 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 20,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 100, "M2": 0, "M3": 0, "M4": 85 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 32,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": null, "M2": 35, "M3": 100, "M4": 100 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 62,
+    "tier": "CAUTION",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 0, "M2": 0, "M3": 100, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 30,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 0, "M2": 0, "M3": 100, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 30,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 0, "M2": null, "M3": 90, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 3,
+    "score": 27,
+    "tier": "UNVERIFIED",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 40, "M2": null, "M3": null, "M4": 100 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 26,
+    "tier": "UNVERIFIED",
+    "finalTier": "UNVERIFIED"
+  },
+  {
+    "scores": { "M1": 0, "M2": 98, "M3": null, "M4": 0 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 34,
+    "tier": "CAUTION",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 0, "M2": null, "M3": null, "M4": 0 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 0,
+    "tier": "UNVERIFIED",
+    "finalTier": "UNVERIFIED"
+  },
+  {
+    "scores": { "M1": 71, "M2": 0, "M3": 1, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 11,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": null, "M2": null, "M3": null, "M4": 75 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 15,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 5, "M2": 22, "M3": 88, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 3,
+    "score": 35,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 100, "M2": null, "M3": 100, "M4": 0 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 45,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": null, "M2": 0, "M3": null, "M4": 86 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 3,
+    "score": 17,
+    "tier": "UNVERIFIED",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 100, "M2": 0, "M3": null, "M4": 30 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 21,
+    "tier": "UNVERIFIED",
+    "finalTier": "UNVERIFIED"
+  },
+  {
+    "scores": { "M1": 0, "M2": null, "M3": 0, "M4": 0 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 0,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 96, "M2": null, "M3": 100, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 3,
+    "score": 44,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 0, "M2": 0, "M3": null, "M4": 99 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 20,
+    "tier": "UNVERIFIED",
+    "finalTier": "UNVERIFIED"
+  },
+  {
+    "scores": { "M1": 69, "M2": 100, "M3": null, "M4": 0 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 45,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 95, "M2": 25, "M3": 18, "M4": 0 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 28,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 0, "M2": 57, "M3": 38, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 3,
+    "score": 31,
+    "tier": "UNVERIFIED",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 0, "M2": 61, "M3": 90, "M4": 46 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 58,
+    "tier": "CAUTION",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 100, "M2": 100, "M3": 0, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 50,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 0, "M2": 0, "M3": 100, "M4": 100 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 50,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 100, "M2": 24, "M3": 0, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 23,
+    "tier": "UNVERIFIED",
+    "finalTier": "UNVERIFIED"
+  },
+  {
+    "scores": { "M1": null, "M2": null, "M3": 70, "M4": 0 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 21,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 0, "M2": 0, "M3": 8, "M4": 100 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 3,
+    "score": 22,
+    "tier": "UNVERIFIED",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": null, "M2": 100, "M3": 8, "M4": 33 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 44,
+    "tier": "CAUTION",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 0, "M2": 21, "M3": null, "M4": 100 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 27,
+    "tier": "UNVERIFIED",
+    "finalTier": "UNVERIFIED"
+  },
+  {
+    "scores": { "M1": 0, "M2": null, "M3": null, "M4": 0 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 0,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": null, "M2": 100, "M3": null, "M4": 64 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 48,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 44, "M2": null, "M3": null, "M4": 21 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 11,
+    "tier": "UNVERIFIED",
+    "finalTier": "UNVERIFIED"
+  },
+  {
+    "scores": { "M1": 0, "M2": 0, "M3": null, "M4": 0 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 0,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": null, "M2": null, "M3": 100, "M4": 100 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 50,
+    "tier": "CAUTION",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 100, "M2": 100, "M3": 0, "M4": 89 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 68,
+    "tier": "HIGH_RISK",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 0, "M2": null, "M3": 100, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 30,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 0, "M2": 65, "M3": null, "M4": 0 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 23,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 100, "M2": 0, "M3": 0, "M4": 100 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 35,
+    "tier": "CAUTION",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 100, "M2": null, "M3": null, "M4": 90 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 3,
+    "score": 33,
+    "tier": "UNVERIFIED",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 100, "M2": 65, "M3": 0, "M4": 0 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 38,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": null, "M2": null, "M3": 100, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 30,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 59, "M2": 0, "M3": 94, "M4": 79 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 53,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 33, "M2": 100, "M3": 100, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 70,
+    "tier": "HIGH_RISK",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": null, "M2": 100, "M3": 0, "M4": 44 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 44,
+    "tier": "CAUTION",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 100, "M2": 32, "M3": null, "M4": 38 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 34,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 32, "M2": 47, "M3": 100, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 51,
+    "tier": "CAUTION",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": null, "M2": 100, "M3": null, "M4": 0 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 35,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 100, "M2": null, "M3": null, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 15,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 100, "M2": 0, "M3": 41, "M4": 0 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 27,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 0, "M2": null, "M3": null, "M4": 14 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 1,
+    "score": 3,
+    "tier": "UNVERIFIED",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": 0, "M2": 100, "M3": null, "M4": 78 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 51,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 100, "M2": 84, "M3": null, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 44,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 100, "M2": 100, "M3": null, "M4": 13 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 53,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": 73, "M2": 41, "M3": 16, "M4": 100 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 2,
+    "score": 50,
+    "tier": "CAUTION",
+    "finalTier": "HIGH_RISK"
+  },
+  {
+    "scores": { "M1": null, "M2": null, "M3": 0, "M4": 100 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 20,
+    "tier": "UNVERIFIED",
+    "finalTier": "UNVERIFIED"
+  },
+  {
+    "scores": { "M1": 100, "M2": null, "M3": null, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 15,
+    "tier": "UNVERIFIED",
+    "finalTier": "UNVERIFIED"
+  },
+  {
+    "scores": { "M1": null, "M2": 100, "M3": null, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 35,
+    "tier": "CAUTION",
+    "finalTier": "CAUTION"
+  },
+  {
+    "scores": { "M1": null, "M2": null, "M3": 100, "M4": null },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 30,
+    "tier": "UNVERIFIED",
+    "finalTier": "UNVERIFIED"
+  },
+  {
+    "scores": { "M1": null, "M2": null, "M3": null, "M4": 100 },
+    "weights": { "M1": 15, "M2": 35, "M3": 30, "M4": 20 },
+    "reports": 0,
+    "score": 20,
+    "tier": "UNVERIFIED",
+    "finalTier": "UNVERIFIED"
+  }
+]

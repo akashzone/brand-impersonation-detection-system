@@ -13,7 +13,7 @@ The proposal calls the tool stateless and keeps only the snapshot behind a share
 | Uploaded screenshot | Deleted when the job ends, whether it succeeds or fails |
 | Raw message text | Deleted when the job ends |
 | Unshared report | 24 hours |
-| Shared report snapshot | Until the link expires, 7 days at most |
+| Shared report snapshot | Until the link expires. A link works for 7 days at most, and no report is kept longer than 8 days, however many links are made |
 | Audit log | No message content; period to be agreed with the guide |
 
 The periods are configuration values, and a scheduled job enforces them.

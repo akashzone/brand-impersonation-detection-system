@@ -2,7 +2,7 @@
 
 Phases are done in order, one approved task at a time. The reasons for this order are in [ADR-008](decisions/008-roadmap-order.md).
 
-**Current position:** Phase 10 is done. Phase 11, evaluation and hardening, is next.
+**Current position:** all software is built. The evaluation itself still needs real messages, collected with consent.
 
 | Phase | Goal | Needs an API key | Status |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Phases are done in order, one approved task at a time. The reasons for this orde
 | 8 | M4 sandbox | No | Done |
 | 9 | PDF, share links, retention | No | Done |
 | 10 | Frontend | No | Done |
-| 11 | Evaluation and hardening | All of the above | Not started |
+| 11 | Evaluation and hardening | All of the above | Programs done; waiting for real data |
 
 A phase is complete only when its tests have been run and pass.
 
@@ -143,12 +143,16 @@ The proposal applies the distance rule only to brand names of five or more chara
 
 ## Phase 11: Evaluation and hardening
 
-- [ ] Export of saved observations
-- [ ] Baselines B1 to B4
-- [ ] Weight tuning inside cross-validation
-- [ ] Ablation, latency and quota measurements
-- [ ] Separate real-only and real-plus-synthetic results
-- [ ] Security review, final documentation and demonstration
+- [x] Export of saved observations
+- [x] Baselines B1 to B4
+- [x] Weight tuning inside cross-validation
+- [x] Ablation, latency and quota measurements
+- [x] Separate real-only and real-plus-synthetic results
+- [x] Security review, final documentation and demonstration
+
+These are programs, tested with invented data. **No real message has been evaluated yet.**
+
+- [ ] Real results from 100 to 150 messages
 
 **Done when:** every reported number can be reproduced from a script and held-out data.
 

@@ -119,12 +119,10 @@ Two consequences matter:
 
 We keep the proposal's formula. The proposal expects lower scores for messages without links (§4.3.2) and treats renormalising the weights as an evaluation question. The evaluation should measure both effects, and the interface should explain them.
 
-## Planned folder structure
-
-Folders are created only when their phase starts.
+## Folder structure
 
 ```
-client/              React app (Phase 10)
+client/              React app
 server/
   prisma/            database schema and migrations
   src/
@@ -138,12 +136,13 @@ server/
     modules/         m1-extraction … m5-community
     jobs/            queues and job processors
     lib/             errors, logger, URL and domain helpers
+  evaluation/        snapshots and scores for the evaluation
   tests/             unit, integration, security
 compose.yaml         PostgreSQL and Redis for development
-sandbox/             Playwright service and egress proxy (Phase 8)
+sandbox/             Playwright service and egress proxy
 shared/              brand list and constants, as JSON
-evaluation/          Python research harness (Phase 11)
+evaluation/          Python research harness
 docs/
 ```
 
-Files in `shared/` are JSON so that both the CommonJS server and the ES-module client can read them.
+The data in `shared/` is JSON so that both the CommonJS server and the ES-module client can read them.

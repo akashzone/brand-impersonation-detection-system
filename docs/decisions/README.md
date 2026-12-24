@@ -26,5 +26,6 @@ ADR-001 to ADR-013 were approved by the developer on 2026-12-23 as part of the k
 | [018](018-domain-rule-details.md) | Details of the domain rules | – | – |
 | [019](019-sandbox-restarts-after-each-job.md) | The sandbox container restarts after every job | A fresh container for each job (§4.3.4) | §6: disposable containers |
 | [020](020-wording-of-unverified.md) | Wording of a low score that is not zero | "No indicators found" for every Unverified result | – |
+| [021](021-evaluation-design.md) | Details of the evaluation | – | – |
 
 "Differs from" entries must also be reported as deviations in the final research report.
