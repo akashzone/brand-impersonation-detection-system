@@ -19,6 +19,7 @@ This document lists what we protect against and how. The controls in the first t
 | Message deletion | Deletes the message and screenshot in the same transaction that finishes the report | Remove copies in database backups |
 | AI extraction | Gives Gemini no tools; drops every value that isn't in the message; it can add findings but never remove one | Keep the text on our server: with a key set, message text is sent to Google |
 | Outside JSON services | RDAP servers must use HTTPS and a public address, checked again on every redirect and pinned to the checked address | Apply to submitted links; only the sandbox opens those |
+| Reputation lookups | Reads VirusTotal records only and never submits a link; a missing answer is shown as "not checked" | Keep links private from Google and VirusTotal: the link itself is sent to look it up |
 | CI permissions | The workflow can only read the code, uses no secrets, and pins each action to an exact commit | Review what a pinned action does |
 | Settings check | Stops the API at startup if a setting is wrong, without printing its value | Check that a secret is strong |
 

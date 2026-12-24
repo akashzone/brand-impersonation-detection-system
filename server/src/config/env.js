@@ -62,6 +62,10 @@ const envSchema = z.object({
   GEMINI_API_KEY: optionalKey,
   GEMINI_MODEL: z.string().trim().min(1, 'must not be empty').default('gemini-flash-latest'),
 
+  // Without these keys, M2 reports its checks as not done.
+  SAFE_BROWSING_API_KEY: optionalKey,
+  VIRUSTOTAL_API_KEY: optionalKey,
+
   // Messages less serious than this are not written. debug writes the most.
   LOG_LEVEL: z
     .enum(['debug', 'info', 'warn', 'error'], 'must be debug, info, warn or error')

@@ -2,7 +2,7 @@
 
 Phases are done in order, one approved task at a time. The reasons for this order are in [ADR-008](decisions/008-roadmap-order.md).
 
-**Current position:** Phase 5 is done. Phase 6, M2 link and file reputation, is next.
+**Current position:** Phase 6 is done. Phase 7, the community database, is next.
 
 | Phase | Goal | Needs an API key | Status |
 |---|---|---|---|
@@ -12,7 +12,7 @@ Phases are done in order, one approved task at a time. The reasons for this orde
 | 3 | Analysis pipeline with placeholder modules | No | Done |
 | 4 | M1 text analysis | Gemini, last part only | Done; not yet tried with a real Gemini key |
 | 5 | M3 domain analysis | No | Done; the brand list still needs checking by hand |
-| 6 | M2 link and file reputation | VirusTotal, Safe Browsing | Not started |
+| 6 | M2 link and file reputation | VirusTotal, Safe Browsing | Done; not yet tried with real keys |
 | 7 | M5 community database and moderation | No | Not started |
 | 8 | M4 sandbox | No | Not started |
 | 9 | PDF, share links, retention | No | Not started |
@@ -94,11 +94,12 @@ The proposal applies the distance rule only to brand names of five or more chara
 
 ## Phase 6: M2 link and file reputation
 
-- [ ] URL normalisation
-- [ ] Google Safe Browsing lookup
-- [ ] VirusTotal lookup for URLs and hashes
-- [ ] File-type rules, including archives and executables on public file-sharing services
-- [ ] Caching and quota limits
+- [x] URL normalisation
+- [x] Google Safe Browsing lookup
+- [x] VirusTotal lookup for URLs and hashes
+- [x] File-type rules, including archives and executables on public file-sharing services
+- [x] Caching and quota limits
+- [ ] One manual check against the real services, once the API keys are set
 
 **Done when:** every rule in proposal Table 4.3 is tested with mocks, an exhausted quota shows UNAVAILABLE, and one manual check against the real services works.
 
