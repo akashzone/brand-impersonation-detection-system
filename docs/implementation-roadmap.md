@@ -2,7 +2,7 @@
 
 Phases are done in order, one approved task at a time. The reasons for this order are in [ADR-008](decisions/008-roadmap-order.md).
 
-**Current position:** Phase 2. The module result contract, weighted formula, tiers and domain score rule are done; community escalation is next.
+**Current position:** Phase 2. The module result contract, weighted formula, tiers, domain score rule and community escalation are done; the completeness flag is next.
 
 | Phase | Goal | Needs an API key | Status |
 |---|---|---|---|
@@ -53,7 +53,7 @@ These ports avoid clashes with the PostgreSQL 18 already installed on the develo
 - [x] Module result and evidence schemas
 - [x] Weighted formula, rounding and tiers
 - [x] Domain score combination rule
-- [ ] Community escalation, using plain input data
+- [x] Community escalation, using plain input data
 - [ ] Completeness flag
 - [ ] Template explanations, ordered by contribution
 
