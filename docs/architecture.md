@@ -91,6 +91,16 @@ Weights are whole percentages, and the total is added up in hundredths of a poin
 
 The scoring code doesn't use Express, the database or the network, so the evaluation can replay it on saved results.
 
+### Domain score
+
+M3 has two findings for each domain: how new it is and how much it looks like a real brand. They are combined for each domain separately, and the highest domain counts:
+
+```
+domain score = min(100, max(age, spoofing) + 10 if both are 50 or more)
+```
+
+An old domain never cancels out a spoofing finding.
+
 ### Known scoring limits
 
 The fixed weights put a ceiling on some kinds of message. These follow directly from the formula, before any community escalation:
