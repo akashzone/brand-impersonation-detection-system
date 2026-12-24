@@ -22,6 +22,8 @@ Treat this document as the primary source of functional and research requirement
 
 ## 2. Development Philosophy
 
+> **Changed by the developer on 2026-12-24:** complete the remaining phases without stopping for approval between tasks. After each phase or module passes its tests, commit and push it and update section 17. Detailed explanations are not needed. This replaces the one-step-at-a-time and wait-for-approval rules in this section, section 12 and section 15. All security, testing and Git identity rules still apply.
+
 This project is being developed by a student who wants to understand software engineering, backend architecture, cybersecurity and full-stack development.
 
 Act as a senior software engineer and technical mentor.
@@ -903,7 +905,7 @@ Status as of 2026-12-23 (see `docs/implementation-roadmap.md` for progress):
 - Frontend: Not implemented.
 - Backend: Basic Express application with validated environment settings, central error handling, security headers, CORS, request size limits, structured logging and a health endpoint; no analysis endpoints yet.
 - Database: PostgreSQL and Redis run locally through Docker Compose; Prisma 7 is set up and tested, but used only by the health endpoint so far; there are no tables.
-- Scoring engine: Module result contract, weighted formula, tiers, domain combination rule, community escalation and completeness flag implemented and tested; explanations not implemented.
+- Scoring engine: Module result contract, weighted formula, tiers, domain combination rule, community escalation, completeness flag and explanations implemented and tested.
 - Detection modules: Not implemented.
 - Sandbox: Not implemented.
 - Testing: Jest and Supertest set up for the server; GitHub Actions runs all checks on every push.

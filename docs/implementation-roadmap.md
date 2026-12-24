@@ -2,13 +2,13 @@
 
 Phases are done in order, one approved task at a time. The reasons for this order are in [ADR-008](decisions/008-roadmap-order.md).
 
-**Current position:** Phase 2. The module result contract, weighted formula, tiers, domain score rule, community escalation and completeness flag are done; the template explanations are next.
+**Current position:** Phase 2 is done. Phase 3, the analysis pipeline, is next.
 
 | Phase | Goal | Needs an API key | Status |
 |---|---|---|---|
 | 0 | Decisions and documentation | No | Done |
 | 1 | Foundation: Express, PostgreSQL, Redis, CI | No | Done |
-| 2 | Module contract and scoring engine | No | In progress |
+| 2 | Module contract and scoring engine | No | Done |
 | 3 | Analysis pipeline with placeholder modules | No | Not started |
 | 4 | M1 text analysis | Gemini, last part only | Not started |
 | 5 | M3 domain analysis | No | Not started |
@@ -55,7 +55,7 @@ These ports avoid clashes with the PostgreSQL 18 already installed on the develo
 - [x] Domain score combination rule
 - [x] Community escalation, using plain input data
 - [x] Completeness flag
-- [ ] Template explanations, ordered by contribution
+- [x] Template explanations, ordered by contribution
 
 **Done when:** every score boundary is tested, the [known scoring limits](architecture.md#known-scoring-limits) are covered by tests, and the scoring code imports nothing from Express, Prisma or HTTP libraries.
 
