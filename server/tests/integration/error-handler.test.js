@@ -1,15 +1,28 @@
 const express = require('express');
 const request = require('supertest');
 const { errorHandler } = require('../../src/api/middleware/error-handler');
+const { requestLogger } = require('../../src/api/middleware/request-logger');
 const { AppError } = require('../../src/lib/errors');
+const { createTestLogger } = require('../helpers/test-logger');
 
 const GENERIC_ERROR = {
   error: { code: 'INTERNAL_ERROR', message: 'Something went wrong. Please try again later.' },
 };
 
+let log;
+
+beforeEach(() => {
+  log = createTestLogger();
+});
+
+function errorLines() {
+  return log.lines().filter((line) => line.level === 'error');
+}
+
 // A small app with one route, so we can make that route fail in different ways.
 function appWithRoute(handler) {
   const app = express();
+  app.use(requestLogger(log.logger));
   app.get('/test/:id', handler);
   app.use(errorHandler);
   return app;
@@ -22,17 +35,6 @@ function appThatThrows(error) {
 }
 
 describe('errorHandler', () => {
-  let log;
-
-  // Capture the error log, so we can check it and keep the test output clean.
-  beforeEach(() => {
-    log = jest.spyOn(console, 'error').mockImplementation(() => {});
-  });
-
-  afterEach(() => {
-    log.mockRestore();
-  });
-
   it('sends the status, code and message of an expected error', async () => {
     const app = appThatThrows(new AppError(409, 'ALREADY_REPORTED', 'Already reported.'));
 
@@ -42,7 +44,7 @@ describe('errorHandler', () => {
     expect(response.body).toEqual({
       error: { code: 'ALREADY_REPORTED', message: 'Already reported.' },
     });
-    expect(log).not.toHaveBeenCalled();
+    expect(errorLines()).toEqual([]);
   });
 
   it('logs an expected error when the problem is on our side', async () => {
@@ -51,7 +53,7 @@ describe('errorHandler', () => {
     const response = await request(app).get('/test/1');
 
     expect(response.status).toBe(503);
-    expect(log).toHaveBeenCalledTimes(1);
+    expect(errorLines()).toHaveLength(1);
   });
 
   it('hides the details of an unexpected error but logs them', async () => {
@@ -61,7 +63,12 @@ describe('errorHandler', () => {
 
     expect(response.status).toBe(500);
     expect(response.body).toEqual(GENERIC_ERROR);
-    expect(log).toHaveBeenCalledWith(expect.any(String), error);
+    expect(errorLines()).toEqual([
+      expect.objectContaining({
+        requestId: response.headers['x-request-id'],
+        err: expect.objectContaining({ message: error.message, stack: error.stack }),
+      }),
+    ]);
   });
 
   it('handles an error from an async route', async () => {
@@ -112,15 +119,23 @@ describe('errorHandler', () => {
   it('leaves the query string out of the log', async () => {
     await request(appThatThrows(new Error('failed'))).get('/test/1?token=private');
 
-    expect(log.mock.calls[0][0]).toBe('GET /test/1 failed:');
+    expect(errorLines()[0]).toMatchObject({ method: 'GET', path: '/test/1' });
+    expect(log.output()).not.toContain('private');
   });
 
   it('closes the connection if part of the answer was already sent', async () => {
+    const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
     const app = appWithRoute((_req, res) => {
       res.write('partial');
       throw new Error('failed midway');
     });
 
     await expect(request(app).get('/test/1')).rejects.toThrow();
+
+    // Logged once by us, and not printed a second time by Express.
+    expect(errorLines()).toHaveLength(1);
+    expect(consoleError).not.toHaveBeenCalled();
+    expect(log.output()).toContain('Connection closed before the answer was complete');
+    consoleError.mockRestore();
   });
 });

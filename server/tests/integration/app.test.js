@@ -1,11 +1,12 @@
 const { gzipSync } = require('node:zlib');
 const request = require('supertest');
 const { createApp } = require('../../src/app');
+const { createTestLogger } = require('../helpers/test-logger');
 
 const CLIENT_ORIGIN = 'http://localhost:5173';
 
-function testApp() {
-  return createApp({ clientOrigin: CLIENT_ORIGIN });
+function testApp(logger = createTestLogger().logger) {
+  return createApp({ clientOrigin: CLIENT_ORIGIN, logger });
 }
 
 describe('unknown addresses', () => {
@@ -113,5 +114,51 @@ describe('JSON request bodies', () => {
 
     expect(response.status).toBe(400);
     expect(response.body).toEqual({ error: { code: 'BAD_REQUEST', message: 'Bad Request' } });
+  });
+});
+
+describe('request logging', () => {
+  it('writes one line per request, with the ID that the visitor receives', async () => {
+    const { logger, lines } = createTestLogger();
+
+    const response = await request(testApp(logger)).get('/some/page?token=private');
+
+    expect(lines()).toEqual([
+      {
+        level: 'info',
+        time: expect.any(String),
+        requestId: response.headers['x-request-id'],
+        method: 'GET',
+        path: '/some/page',
+        statusCode: 404,
+        durationMs: expect.any(Number),
+        msg: 'Request completed',
+      },
+    ]);
+  });
+
+  it('gives every request a new ID and ignores one sent by the visitor', async () => {
+    const app = testApp();
+
+    const first = await request(app).get('/').set('X-Request-Id', 'chosen-by-visitor');
+    const second = await request(app).get('/').set('X-Request-Id', 'chosen-by-visitor');
+
+    const ids = [first, second].map((response) => response.headers['x-request-id']);
+    expect(ids[0]).toMatch(/^[0-9a-f-]{36}$/);
+    expect(ids[0]).not.toBe(ids[1]);
+    expect(ids).not.toContain('chosen-by-visitor');
+  });
+
+  it.each([
+    ['accepted', JSON.stringify({ note: 'private-message' })],
+    ['broken', '{"note": private-message'],
+    ['too large', JSON.stringify({ note: 'private-message'.repeat(10_000) })],
+  ])('never includes the request body (%s)', async (_name, body) => {
+    const { logger, lines, output } = createTestLogger();
+
+    await request(testApp(logger)).post('/').set('Content-Type', 'application/json').send(body);
+
+    expect(lines()).toHaveLength(1);
+    expect(output()).not.toContain('private-message');
   });
 });

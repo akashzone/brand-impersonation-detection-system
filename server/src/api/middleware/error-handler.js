@@ -34,20 +34,21 @@ function toPublicError(error) {
 }
 
 // Express recognises an error handler by its four parameters.
-function errorHandler(error, req, res, next) {
-  // Part of the answer was already sent, so we can't change it to JSON.
-  // Express then logs the error and closes the connection.
+function errorHandler(error, req, res, _next) {
+  // Part of the answer was already sent, so we can't change it to JSON. We
+  // close the connection ourselves, because Express would also print the full
+  // error without hiding anything.
   if (res.headersSent) {
-    next(error);
+    req.log.error({ err: error }, 'Request failed after part of the answer was sent');
+    res.destroy();
     return;
   }
 
   const { statusCode, code, message } = toPublicError(error);
 
   // Server-side problems need our attention, but visitors' mistakes don't.
-  // req.path leaves out the query string, which may contain private data.
   if (statusCode >= 500) {
-    console.error(`${req.method} ${req.path} failed:`, error);
+    req.log.error({ err: error }, 'Request failed');
   }
 
   res.status(statusCode).json({ error: { code, message } });

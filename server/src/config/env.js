@@ -33,6 +33,11 @@ const envSchema = z.object({
     .string()
     .refine(isWebOrigin, 'must be a web address without a path, such as http://localhost:5173')
     .default('http://localhost:5173'),
+
+  // Messages less serious than this are not written. debug writes the most.
+  LOG_LEVEL: z
+    .enum(['debug', 'info', 'warn', 'error'], 'must be debug, info, warn or error')
+    .default('info'),
 });
 
 // Checks the settings and returns them with the right types. Throws one error

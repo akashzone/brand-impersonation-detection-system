@@ -2,7 +2,7 @@
 
 Phases are done in order, one approved task at a time. The reasons for this order are in [ADR-008](decisions/008-roadmap-order.md).
 
-**Current position:** Phase 1. The Express application has validated settings, central error handling, security headers, CORS and size limits; the structured logger is next.
+**Current position:** Phase 1. The Express application has validated settings, central error handling, security headers, CORS, size limits and structured logging; Docker Compose is next.
 
 | Phase | Goal | Needs an API key | Status |
 |---|---|---|---|
@@ -38,7 +38,7 @@ A phase is complete only when its tests have been run and pass.
 - [x] Environment validation with Zod
 - [x] Central error handling and 404 responses
 - [x] Security headers, CORS and request size limits
-- [ ] Structured logger that hides sensitive values
+- [x] Structured logger that hides sensitive values
 - [ ] Docker Compose with PostgreSQL (host port 5433) and Redis
 - [ ] Prisma setup
 - [ ] Health endpoint that checks PostgreSQL and Redis
@@ -124,7 +124,7 @@ The proposal applies the distance rule only to brand names of five or more chara
 ## Phase 9: Report outputs
 
 - [ ] PDF export
-- [ ] Expiring share links
+- [ ] Expiring share links, with the token kept out of the logged path
 - [ ] Retention cleanup job
 
 **Done when:** a report can be exported, shared, expired and deleted, with a test for each.

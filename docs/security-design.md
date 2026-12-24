@@ -9,7 +9,8 @@ This document lists what we protect against and how. The controls in the first t
 | Security headers | Tell browsers not to guess file types, load content from API responses or show them inside another page | Protect against anything that isn't a browser |
 | CORS | Lets only our frontend read API responses in a browser | Block requests: other tools, and simple requests from other websites, still reach the API |
 | Request size limit | Refuses JSON bodies over 100 KB, measured after decompression | Limit how many requests someone sends; rate limiting comes in Phase 3 |
-| Error handling | Never sends internal details to visitors | Hide sensitive values in logs; the structured logger will do that |
+| Error handling | Never sends internal details to visitors | Remove secrets from an error's own message or stack, which go to the log |
+| Structured logging | Hides a fixed list of field names, up to two objects deep; leaves out request bodies, headers and query strings; copies only known fields from errors | Find private text inside a log message, an unlisted field or an address path |
 | Settings check | Stops the API at startup if a setting is wrong, without printing its value | Check that a secret is strong |
 
 ## Trust zones
@@ -37,7 +38,7 @@ This document lists what we protect against and how. The controls in the first t
 | Report exposure | Guessing a report ID or share link | Random IDs and 32-byte share tokens, only a hash of the token stored, expiry, no search indexing | 3, 9 | Someone forwards the link |
 | Quota exhaustion | One client using all VirusTotal lookups | Per-client limits, queue limits, caching, UNAVAILABLE status | 3, 6 | Many clients at once |
 | Secret leakage | An API key in Git or in the browser bundle | `.env` ignored by Git, placeholders in `.env.example`, keys used only on the server | 1 | Developer mistake |
-| Sensitive data in logs | Message text written to a log file | Structured logger with redaction, and a test for it | 1, 3 | New fields added without review |
+| Sensitive data in logs | Message text written to a log file | Structured logger with redaction, and a test for it | 1, 3 | New fields added without review; secrets in an address path |
 
 ## Rules that must always hold
 

@@ -3,6 +3,7 @@ const express = require('express');
 const helmet = require('helmet');
 const { errorHandler } = require('./api/middleware/error-handler');
 const { notFound } = require('./api/middleware/not-found');
+const { requestLogger } = require('./api/middleware/request-logger');
 
 // Far more than a collaboration message needs, but small enough that large
 // requests can't fill the server's memory.
@@ -10,8 +11,11 @@ const JSON_BODY_LIMIT = '100kb';
 
 // Builds the Express app without starting a server. Tests can then send
 // requests to the app directly, and each test can have its own fresh copy.
-function createApp({ clientOrigin }) {
+function createApp({ clientOrigin, logger }) {
   const app = express();
+
+  // First, so that every request is logged, including those rejected below.
+  app.use(requestLogger(logger));
 
   // Adds security headers and removes the one that names our framework.
   // This API only returns data, so a browser never needs to load anything

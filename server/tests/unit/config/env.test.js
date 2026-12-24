@@ -7,6 +7,7 @@ describe('loadEnv', () => {
       HOST: '127.0.0.1',
       PORT: 3000,
       CLIENT_ORIGIN: 'http://localhost:5173',
+      LOG_LEVEL: 'info',
     });
   });
 
@@ -16,6 +17,7 @@ describe('loadEnv', () => {
       HOST: '0.0.0.0',
       PORT: '8080',
       CLIENT_ORIGIN: 'https://example.com',
+      LOG_LEVEL: 'debug',
     });
 
     expect(env).toEqual({
@@ -23,6 +25,7 @@ describe('loadEnv', () => {
       HOST: '0.0.0.0',
       PORT: 8080,
       CLIENT_ORIGIN: 'https://example.com',
+      LOG_LEVEL: 'debug',
     });
   });
 
@@ -39,6 +42,10 @@ describe('loadEnv', () => {
 
   it('rejects an unknown NODE_ENV', () => {
     expect(() => loadEnv({ NODE_ENV: 'prod' })).toThrow('NODE_ENV must be development');
+  });
+
+  it('rejects an unknown LOG_LEVEL', () => {
+    expect(() => loadEnv({ LOG_LEVEL: 'loud' })).toThrow('LOG_LEVEL must be debug');
   });
 
   it('rejects a blank HOST', () => {
