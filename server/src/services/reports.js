@@ -2,7 +2,7 @@ const { MODULES } = require('../scoring/module-result');
 const {
   INCOMPLETE_TEXT,
   MODULE_NAMES,
-  TIER_TEXT,
+  explainTier,
   explainModule,
 } = require('../scoring/explanations');
 
@@ -42,7 +42,7 @@ function toPublicReport(row) {
     score: row.score,
     tier: row.tier,
     tierFromScore: row.tierFromScore,
-    summary: TIER_TEXT[row.tier],
+    summary: explainTier(row.tier, row.score),
     isComplete: row.isComplete,
     completenessNote: row.isComplete ? null : INCOMPLETE_TEXT,
     modules,

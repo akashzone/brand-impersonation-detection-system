@@ -902,7 +902,7 @@ Status as of 2026-12-23 (see `docs/implementation-roadmap.md` for progress):
 - Planning documents: Written and approved.
 - Repository: Git, npm workspaces, ESLint and Prettier configured; hosted on GitHub (public).
 - Research proposal: Kept locally at `docs/research-proposal.pdf` and ignored by Git, because it contains personal details.
-- Frontend: Not implemented.
+- Frontend: React website in `client/` with message and screenshot forms, progress, report, sharing, community reports and moderation. Tested with Vitest and with Playwright on a computer and a phone size.
 - Backend: Basic Express application with validated environment settings, central error handling, security headers, CORS, request size limits, structured logging, rate limiting, and health, analysis and report endpoints. A separate worker runs the analysis pipeline through BullMQ.
 - Database: tables for reports, temporary inputs, module results, evidence and audit logs. PostgreSQL and Redis run locally through Docker Compose; accessed through Prisma 7.
 - Scoring engine: Module result contract, weighted formula, tiers, domain combination rule, community escalation, completeness flag and explanations implemented and tested.

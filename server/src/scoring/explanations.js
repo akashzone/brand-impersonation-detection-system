@@ -16,6 +16,14 @@ const TIER_TEXT = {
     'Strong warning signs were found. Do not open links or files, pay anything or share personal details.',
 };
 
+const LOW_SCORE_TEXT =
+  'Some warning signs were found, but too few for a higher level. This does not verify the message or the sender.';
+
+// "No indicators found" would be wrong above a list of findings.
+function explainTier(tier, score) {
+  return tier === 'UNVERIFIED' && score > 0 ? LOW_SCORE_TEXT : TIER_TEXT[tier];
+}
+
 const STATUS_TEXT = {
   NOT_APPLICABLE: 'There was nothing for this check to look at.',
   UNAVAILABLE: 'This check could not be done, so it says nothing about the message.',
@@ -55,9 +63,11 @@ function explainCommunity({ outcome, reports, tier, tierFromScore }) {
 
 module.exports = {
   INCOMPLETE_TEXT,
+  LOW_SCORE_TEXT,
   MODULE_NAMES,
   STATUS_TEXT,
   TIER_TEXT,
+  explainTier,
   explainCommunity,
   explainModule,
 };

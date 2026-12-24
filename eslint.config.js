@@ -1,4 +1,5 @@
 const js = require('@eslint/js');
+const reactHooks = require('eslint-plugin-react-hooks');
 const globals = require('globals');
 
 module.exports = [
@@ -8,9 +9,8 @@ module.exports = [
   js.configs.recommended,
 
   // Backend and root configuration files: Node.js with CommonJS.
-  // The React client will get its own block in Phase 10.
   {
-    files: ['*.js', 'server/**/*.js', 'shared/**/*.js', 'sandbox/**/*.js'],
+    files: ['*.js', 'server/**/*.js', 'shared/**/*.js', 'sandbox/**/*.js', 'client/e2e/*.cjs'],
     languageOptions: {
       sourceType: 'commonjs',
       globals: globals.node,
@@ -29,6 +29,24 @@ module.exports = [
       // Express recognises error handlers by their four parameters, so some
       // parameters must exist even when unused. Name those with a leading _.
       'no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+    },
+  },
+
+  // The website: modern modules with JSX that run in the browser.
+  {
+    files: ['client/**/*.{js,jsx}'],
+    plugins: { 'react-hooks': reactHooks },
+    languageOptions: {
+      sourceType: 'module',
+      parserOptions: { ecmaFeatures: { jsx: true } },
+      globals: { ...globals.browser, ...globals.node },
+    },
+    rules: {
+      ...reactHooks.configs.recommended.rules,
+      eqeqeq: 'error',
+      'prefer-const': 'error',
+      // ESLint doesn't see that <Notice /> uses the variable Notice.
+      'no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^[A-Z]' }],
     },
   },
 

@@ -19,7 +19,7 @@ jobs:
   test:
     name: Test (Node ${{ matrix.node }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -47,12 +47,13 @@ jobs:
       - run: npm run services:up
       - run: npm run db:deploy
       - run: npm run test:db
+      - run: npm run test:e2e
 
       - name: Start the API and check its health
         run: |
           npm start &
           curl --fail --silent --show-error --retry 10 --retry-delay 1 --retry-all-errors \
-            http://127.0.0.1:3000/api/health
+            http://127.0.0.1:4300/api/health
 
       - name: Show service logs
         if: failure()

@@ -12,7 +12,7 @@ describe('loadEnv', () => {
       ...REQUIRED,
       NODE_ENV: 'production',
       HOST: '127.0.0.1',
-      PORT: 3000,
+      PORT: 4300,
       CLIENT_ORIGIN: 'http://localhost:5173',
       LOG_LEVEL: 'info',
       GEMINI_MODEL: 'gemini-flash-latest',

@@ -2,7 +2,7 @@
 
 Phases are done in order, one approved task at a time. The reasons for this order are in [ADR-008](decisions/008-roadmap-order.md).
 
-**Current position:** Phase 9 is done. Phase 10, the frontend, is next.
+**Current position:** Phase 10 is done. Phase 11, evaluation and hardening, is next.
 
 | Phase | Goal | Needs an API key | Status |
 |---|---|---|---|
@@ -16,7 +16,7 @@ Phases are done in order, one approved task at a time. The reasons for this orde
 | 7 | M5 community database and moderation | No | Done |
 | 8 | M4 sandbox | No | Done |
 | 9 | PDF, share links, retention | No | Done |
-| 10 | Frontend | No | Not started |
+| 10 | Frontend | No | Done |
 | 11 | Evaluation and hardening | All of the above | Not started |
 
 A phase is complete only when its tests have been run and pass.
@@ -133,11 +133,11 @@ The proposal applies the distance rule only to brand names of five or more chara
 
 ## Phase 10: Frontend
 
-- [ ] React, Vite and Tailwind setup
-- [ ] Message form and screenshot upload
-- [ ] Progress and risk report views
-- [ ] Community reporting and moderation
-- [ ] Responsive design and end-to-end tests
+- [x] React, Vite and Tailwind setup
+- [x] Message form and screenshot upload
+- [x] Progress and risk report views
+- [x] Community reporting and moderation
+- [x] Responsive design and end-to-end tests
 
 **Done when:** the full journey works in a browser and no API key is in the client bundle.
 

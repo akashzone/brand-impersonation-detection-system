@@ -4,7 +4,7 @@ A web application that helps independent content creators check whether a brand 
 
 A creator pastes a message or uploads a screenshot. The system checks it with several independent signals and returns a risk report that shows the evidence behind the score.
 
-> **Status:** the foundation is done. The API starts and can report its health, but it can't analyse messages yet. See the [roadmap](docs/implementation-roadmap.md) for current progress.
+> **Status:** the application works from the website to the report. The evaluation with real messages has not been done yet. See the [roadmap](docs/implementation-roadmap.md) for current progress.
 
 ## What it checks
 
@@ -20,7 +20,7 @@ A creator pastes a message or uploads a screenshot. The system checks it with se
 
 | Tier | Score | Meaning |
 |---|---|---|
-| UNVERIFIED | 0–33 | No indicators found. This does not verify the message or the sender. |
+| UNVERIFIED | 0–33 | Few or no warning signs were found. This does not verify the message or the sender. |
 | CAUTION | 34–66 | Some warning signs were found. |
 | HIGH_RISK | 67–100 | Strong warning signs were found. |
 
@@ -62,7 +62,7 @@ Start the sandbox that opens suspicious links. The first time, this downloads ab
 npm run sandbox:up
 ```
 
-Then start the API, and the worker in a second terminal:
+Then start the API, the worker and the website, each in its own terminal:
 
 ```
 npm run dev
@@ -72,7 +72,15 @@ npm run dev
 npm run worker:dev
 ```
 
-It listens on http://127.0.0.1:3000 by default and restarts when you change a file. Open http://127.0.0.1:3000/api/health to check that it can reach both services. The [API documentation](docs/api-documentation.md) lists all endpoints. Press Ctrl+C to stop it.
+```
+npm run dev:client
+```
+
+Open http://localhost:5173.
+
+If the API can't start because of `EACCES`, Windows has reserved its port. Choose another `PORT` in `server/.env`.
+
+It listens on http://127.0.0.1:4300 by default and restarts when you change a file. Open http://127.0.0.1:4300/api/health to check that it can reach both services. The [API documentation](docs/api-documentation.md) lists all endpoints. Press Ctrl+C to stop it.
 
 ### Settings
 
@@ -80,7 +88,7 @@ It listens on http://127.0.0.1:3000 by default and restarts when you change a fi
 |---|---|---|
 | `NODE_ENV` | `production` | `development`, `test` or `production` |
 | `HOST` | `127.0.0.1` | Address to listen on; the default accepts connections from your computer only |
-| `PORT` | `3000` | Port to listen on, from 1 to 65535 |
+| `PORT` | `4300` | Port to listen on, from 1 to 65535 |
 | `CLIENT_ORIGIN` | `http://localhost:5173` | Address of the frontend, without a slash at the end; no other website can read API responses in a browser |
 | `POSTGRES_PASSWORD` | None, required by Docker Compose | Password for the PostgreSQL container, set when the database is first created |
 | `DATABASE_URL` | None, required | Address of the database, including the same password as `POSTGRES_PASSWORD` |
@@ -102,6 +110,8 @@ Logs are written to the terminal, one JSON object per line. Every response has a
 | `npm run moderator:create -- <name>` | Creates a moderator, or gives one a new password |
 | `npm run sandbox:up`, `npm run sandbox:down` | Starts or stops the sandbox containers |
 | `npm run test:sandbox` | Attacks and tests a separate copy of the sandbox; needs Docker |
+| `npm run dev:client`, `npm run build` | Starts the website for development, or builds it into `client/dist` |
+| `npm run test:e2e` | Tests the whole application in a real browser; needs the local services |
 | `npm run db:deploy` | Creates or updates the database tables |
 | `npm start` | Starts the API without watching for changes |
 | `npm test` | Runs the server tests that don't need PostgreSQL or Redis |

@@ -42,7 +42,7 @@ const envSchema = z.object({
   // 127.0.0.1 accepts connections from this computer only.
   HOST: z.string().trim().min(1, 'must not be empty').default('127.0.0.1'),
 
-  PORT: portSchema.default(3000),
+  PORT: portSchema.default(4300),
 
   // The address of our frontend. Port 5173 is what Vite uses by default.
   CLIENT_ORIGIN: z

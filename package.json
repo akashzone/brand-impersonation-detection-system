@@ -8,11 +8,13 @@
   },
   "workspaces": [
     "server",
-    "sandbox"
+    "sandbox",
+    "client"
   ],
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
     "globals": "^17.15.1",
     "prettier": "^3.10.3"
   },
@@ -23,7 +25,7 @@
     "format:check": "prettier --check .",
     "dev": "npm run dev -w server",
     "start": "npm start -w server",
-    "test": "npm test -w server -w impersonation-sandbox",
+    "test": "npm test -w server -w impersonation-sandbox -w client",
     "services:up": "docker compose --env-file server/.env up -d --wait",
     "services:down": "docker compose --env-file server/.env down",
     "test:db": "npm run test:db -w server",
@@ -34,7 +36,10 @@
     "moderator:create": "npm run moderator:create -w server --",
     "sandbox:up": "npm run up -w impersonation-sandbox",
     "sandbox:down": "npm run down -w impersonation-sandbox",
-    "test:sandbox": "npm run test:container -w impersonation-sandbox"
+    "test:sandbox": "npm run test:container -w impersonation-sandbox",
+    "dev:client": "npm run dev -w client",
+    "build": "npm run build -w client",
+    "test:e2e": "npm run test:e2e -w client"
   },
   "overrides": {
     "@prisma/config": {

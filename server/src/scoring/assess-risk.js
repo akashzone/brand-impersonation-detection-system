@@ -3,7 +3,7 @@ const { assessCompleteness } = require('./completeness');
 const {
   INCOMPLETE_TEXT,
   MODULE_NAMES,
-  TIER_TEXT,
+  explainTier,
   explainCommunity,
   explainModule,
 } = require('./explanations');
@@ -45,7 +45,7 @@ function assessRisk({ results, community, weights }) {
     score: risk.score,
     tier: escalation.tier,
     tierFromScore: risk.tier,
-    summary: TIER_TEXT[escalation.tier],
+    summary: explainTier(escalation.tier, risk.score),
     isComplete,
     incompleteChecks,
     completenessNote: isComplete ? null : INCOMPLETE_TEXT,

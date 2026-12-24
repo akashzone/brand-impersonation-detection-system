@@ -52,11 +52,20 @@ describe('fixed sentences', () => {
     const outcomes = ['NOTHING_TO_LOOK_UP', 'NOT_CHECKED', 'NO_RECORD', 'REPORTED', 'MANY_REPORTS'];
     const sentences = [
       ...Object.values(explanations.TIER_TEXT),
+      explanations.LOW_SCORE_TEXT,
       ...Object.values(explanations.STATUS_TEXT),
       ...outcomes.map((outcome) => explanations.explainCommunity({ outcome, reports: 3 })),
     ].join(' ');
 
     expect(sentences).not.toMatch(/\b(safe|legitimate|trusted|trustworthy|clean)\b/i);
     expect(sentences.match(/genuine/g)).toHaveLength(1); // "not evidence that ... genuine"
+  });
+
+  it('says that nothing was found only when nothing was found', () => {
+    const { explainTier } = explanations;
+
+    expect(explainTier('UNVERIFIED', 0)).toContain('No indicators found');
+    expect(explainTier('UNVERIFIED', 1)).toContain('Some warning signs');
+    expect(explainTier('CAUTION', 34)).toBe(explanations.TIER_TEXT.CAUTION);
   });
 });

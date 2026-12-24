@@ -28,6 +28,7 @@ This document lists what we protect against and how. The controls in the first t
 | Sandbox answers | Checked against a schema, limited in size, and pictures are drawn again | Notice a page that lies about its own content |
 | Share links | 256 random bits, stored only as a hash, valid for at most 7 days, sent in the request body so they stay out of logs; shared reports don't show the report ID | Stop a person with the link from passing it on |
 | Clean-up | Deletes expired reports, links and sessions every 15 minutes, and messages of analyses that never finished | Remove copies in database backups |
+| Website | Shows every address as plain text; a content security policy blocks inserted scripts; contains no keys | Stop other sites from showing it inside a frame; the web server must send `frame-ancestors 'none'` for that |
 | CI permissions | The workflow can only read the code, uses no secrets, and pins each action to an exact commit | Review what a pinned action does |
 | Settings check | Stops the API at startup if a setting is wrong, without printing its value | Check that a secret is strong |
 
