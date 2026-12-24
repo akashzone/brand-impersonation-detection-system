@@ -1,4 +1,4 @@
-const { MODULES } = require('./module-result');
+const { MODULES, findResult } = require('./module-result');
 const { tierForScore } = require('./risk-tier');
 
 // The proposal's initial weights, in percent. Whole percentages keep the
@@ -13,14 +13,6 @@ function assertValidWeights(weights) {
   if (!areValid || total !== 100) {
     throw new Error('Weights must be whole percentages for M1 to M4 that add up to 100');
   }
-}
-
-function findResult(results, module) {
-  const matches = results.filter((result) => result.module === module);
-  if (matches.length !== 1) {
-    throw new Error(`Expected one result from ${module}, but got ${matches.length}`);
-  }
-  return matches[0];
 }
 
 // Combines the results of M1 to M4 into one risk score and its tier. Expects

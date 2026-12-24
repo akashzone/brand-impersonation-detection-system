@@ -35,7 +35,7 @@ flowchart TD
 6. The worker saves the report and deletes the screenshot and raw message.
 7. The browser, which has been polling, shows the report.
 
-If one module fails, the others still finish. The report then says the analysis is incomplete.
+If one module fails, the others still finish. The report then shows "Incomplete analysis" and lists the checks that are missing. This includes the community lookup ([ADR-017](decisions/017-completeness-includes-community.md)).
 
 ## Error responses
 

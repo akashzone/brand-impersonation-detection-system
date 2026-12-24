@@ -23,4 +23,22 @@ function moduleResults(scores = {}) {
   return MODULES.map((module) => moduleResult(module, scores[module] ?? null));
 }
 
-module.exports = { moduleResults };
+// Like moduleResults(), but with one module that couldn't finish its check.
+function resultsWithProblem(module, status) {
+  const isInconclusive = status === 'INCONCLUSIVE';
+  const problem = parseModuleResult({
+    module,
+    status,
+    score: isInconclusive ? 0 : null,
+    evidence: isInconclusive
+      ? [{ ruleId: `${module}_TEST_RULE`, points: 0, description: 'Only partly checked.' }]
+      : [],
+    explanation: 'Made for a test.',
+    observations: {},
+    checkedAt: CHECKED_AT,
+  });
+
+  return moduleResults().map((result) => (result.module === module ? problem : result));
+}
+
+module.exports = { moduleResults, resultsWithProblem };

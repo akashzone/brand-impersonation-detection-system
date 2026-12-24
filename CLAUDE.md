@@ -903,7 +903,7 @@ Status as of 2026-12-23 (see `docs/implementation-roadmap.md` for progress):
 - Frontend: Not implemented.
 - Backend: Basic Express application with validated environment settings, central error handling, security headers, CORS, request size limits, structured logging and a health endpoint; no analysis endpoints yet.
 - Database: PostgreSQL and Redis run locally through Docker Compose; Prisma 7 is set up and tested, but used only by the health endpoint so far; there are no tables.
-- Scoring engine: Module result contract, weighted formula, tiers, domain combination rule and community escalation implemented and tested; completeness flag and explanations not implemented.
+- Scoring engine: Module result contract, weighted formula, tiers, domain combination rule, community escalation and completeness flag implemented and tested; explanations not implemented.
 - Detection modules: Not implemented.
 - Sandbox: Not implemented.
 - Testing: Jest and Supertest set up for the server; GitHub Actions runs all checks on every push.

@@ -94,4 +94,14 @@ function parseModuleResult(value) {
   return parsed.data;
 }
 
-module.exports = { MODULES, parseModuleResult };
+// Finds the result of one module. Throws if it is missing or there twice, so a
+// forgotten module can't go unnoticed.
+function findResult(results, module) {
+  const matches = results.filter((result) => result.module === module);
+  if (matches.length !== 1) {
+    throw new Error(`Expected one result from ${module}, but got ${matches.length}`);
+  }
+  return matches[0];
+}
+
+module.exports = { MODULES, findResult, parseModuleResult };

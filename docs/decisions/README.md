@@ -22,5 +22,6 @@ ADR-001 to ADR-013 were approved by the developer on 2026-12-23 as part of the k
 | [014](014-prisma-7.md) | Prisma 7, pinned to an exact version | – | – |
 | [015](015-module-result-contract.md) | What a module result may contain | – | – |
 | [016](016-community-escalation-details.md) | Community escalation with many matches or a failed lookup | – | – |
+| [017](017-completeness-includes-community.md) | A failed community lookup makes the analysis incomplete | – | – |
 
 "Differs from" entries must also be reported as deviations in the final research report.
