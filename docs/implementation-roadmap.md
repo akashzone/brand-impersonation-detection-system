@@ -2,13 +2,13 @@
 
 Phases are done in order, one approved task at a time. The reasons for this order are in [ADR-008](decisions/008-roadmap-order.md).
 
-**Current position:** Phase 1. The Express application has validated settings, central error handling, security headers, CORS, size limits and structured logging. PostgreSQL and Redis run in Docker, and the health endpoint checks both. The GitHub Actions workflow is written and needs its first run on GitHub.
+**Current position:** Phase 2. The module result contract is done; the weighted formula and tiers are next.
 
 | Phase | Goal | Needs an API key | Status |
 |---|---|---|---|
 | 0 | Decisions and documentation | No | Done |
-| 1 | Foundation: Express, PostgreSQL, Redis, CI | No | In progress |
-| 2 | Module contract and scoring engine | No | Not started |
+| 1 | Foundation: Express, PostgreSQL, Redis, CI | No | Done |
+| 2 | Module contract and scoring engine | No | In progress |
 | 3 | Analysis pipeline with placeholder modules | No | Not started |
 | 4 | M1 text analysis | Gemini, last part only | Not started |
 | 5 | M3 domain analysis | No | Not started |
@@ -42,7 +42,7 @@ A phase is complete only when its tests have been run and pass.
 - [x] Docker Compose with PostgreSQL (host port 5433) and Redis (host port 6380)
 - [x] Prisma setup
 - [x] Health endpoint that checks PostgreSQL and Redis
-- [ ] GitHub Actions workflow
+- [x] GitHub Actions workflow
 
 **Done when:** the services start with one command, tests pass locally and in CI, and no secrets are in the repository.
 
@@ -50,7 +50,7 @@ These ports avoid clashes with the PostgreSQL 18 already installed on the develo
 
 ## Phase 2: Module contract and scoring engine
 
-- [ ] Module result and evidence schemas
+- [x] Module result and evidence schemas
 - [ ] Weighted formula, rounding and tiers
 - [ ] Domain score combination rule
 - [ ] Community escalation, using plain input data

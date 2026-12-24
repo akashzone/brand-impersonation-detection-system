@@ -20,5 +20,6 @@ ADR-001 to ADR-013 were approved by the developer on 2026-12-23 as part of the k
 | [012](012-untrusted-llm-extraction.md) | Rules first, LLM output is checked | C15, C19 | – |
 | [013](013-external-requests-and-pipeline-order.md) | Who may contact what, and in which order | C5, C6, C20 | Proposal §4.2.3 (order only) |
 | [014](014-prisma-7.md) | Prisma 7, pinned to an exact version | – | – |
+| [015](015-module-result-contract.md) | What a module result may contain | – | – |
 
 "Differs from" entries must also be reported as deviations in the final research report.

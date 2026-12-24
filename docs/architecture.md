@@ -66,15 +66,15 @@ collect(input)       → observations   network or file work, timestamped
 score(observations)  → module result  pure calculation, repeatable
 ```
 
-A module result contains the module name, score (0–100), status, evidence, explanation, observations and timestamp.
+A module result contains the module name, score, status, evidence, explanation, observations and timestamp. The format is checked in code, so a faulty result is refused instead of changing a score ([ADR-015](decisions/015-module-result-contract.md)).
 
-| Status | Meaning |
-|---|---|
-| APPLIED | The module ran normally |
-| NOT_APPLICABLE | There was nothing to check, such as no link |
-| UNAVAILABLE | A service was down or its quota was used up |
-| INCONCLUSIVE | It ran but couldn't reach a reliable answer |
-| FAILED | An unexpected error occurred |
+| Status | Meaning | Score |
+|---|---|---|
+| APPLIED | The module checked everything it had to | 0–100 |
+| INCONCLUSIVE | It checked only part, or the answer isn't reliable | 0–100, from what it did find |
+| NOT_APPLICABLE | There was nothing to check, such as no link | None |
+| UNAVAILABLE | A service was down or its quota was used up, so nothing was checked | None |
+| FAILED | An unexpected error occurred | None |
 
 ## Scoring
 

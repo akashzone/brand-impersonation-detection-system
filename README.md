@@ -4,7 +4,7 @@ A web application that helps independent content creators check whether a brand 
 
 A creator pastes a message or uploads a screenshot. The system checks it with several independent signals and returns a risk report that shows the evidence behind the score.
 
-> **Status:** the foundation is being built. The API starts and can report its health, but it has no features yet. See the [roadmap](docs/implementation-roadmap.md) for current progress.
+> **Status:** the foundation is done. The API starts and can report its health, but it can't analyse messages yet. See the [roadmap](docs/implementation-roadmap.md) for current progress.
 
 ## What it checks
 
