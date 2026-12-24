@@ -1,0 +1,15 @@
+{
+  "name": "impersonation-sandbox",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Opens untrusted web pages in an isolated container",
+  "scripts": {
+    "test": "jest",
+    "test:container": "jest --config jest.container.config.js --runInBand",
+    "up": "docker compose up -d --build --wait",
+    "down": "docker compose down"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
+}

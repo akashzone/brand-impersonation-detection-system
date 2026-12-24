@@ -24,5 +24,6 @@ ADR-001 to ADR-013 were approved by the developer on 2026-12-23 as part of the k
 | [016](016-community-escalation-details.md) | Community escalation with many matches or a failed lookup | – | – |
 | [017](017-completeness-includes-community.md) | A failed community lookup makes the analysis incomplete | – | – |
 | [018](018-domain-rule-details.md) | Details of the domain rules | – | – |
+| [019](019-sandbox-restarts-after-each-job.md) | The sandbox container restarts after every job | A fresh container for each job (§4.3.4) | §6: disposable containers |
 
 "Differs from" entries must also be reported as deviations in the final research report.

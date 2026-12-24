@@ -1,0 +1,81 @@
+# The sandbox that opens suspicious links. It is separate from the other
+# services on purpose: nothing here can reach PostgreSQL, Redis or the API.
+#
+#   worker --> egress:8090 --> sandbox:3000      requests to open a page
+#   sandbox --> egress:8080 --> internet         public addresses only
+name: brand-impersonation-sandbox
+
+services:
+  sandbox:
+    build:
+      context: ..
+      dockerfile: sandbox/Dockerfile
+    # The only network has no way out.
+    networks: [isolated]
+    # The program stops after every job, and Docker starts it again. Together
+    # with the read-only disk, each job begins in a clean container.
+    restart: always
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777,noexec,nosuid,nodev
+      - /home/pwuser:size=64m,mode=0700,uid=1001,gid=1001,noexec,nosuid,nodev
+    shm_size: 512m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+      # Docker's usual rules plus what Chromium needs for its own sandbox.
+      - seccomp=./seccomp-profile.json
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    cpus: 2
+    pids_limit: 400
+    environment:
+      PROXY: http://egress:8080
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3000/health').then((r)=>process.exit(r.ok?0:1),()=>process.exit(1))",
+        ]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    logging: &logging
+      options: { max-size: 1m, max-file: '2' }
+
+  egress:
+    build:
+      context: ..
+      dockerfile: sandbox/egress.Dockerfile
+    networks: [isolated, outside]
+    ports:
+      # Private to this computer, like the other services.
+      - '127.0.0.1:${SANDBOX_PORT:-8090}:8090'
+    restart: always
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    pids_limit: 100
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "require('net').connect(8080,'127.0.0.1').on('connect',()=>process.exit(0)).on('error',()=>process.exit(1))",
+        ]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    logging: *logging
+
+networks:
+  isolated:
+    internal: true
+  outside:

@@ -56,6 +56,12 @@ Create the database tables:
 npm run db:deploy
 ```
 
+Start the sandbox that opens suspicious links. The first time, this downloads about 1 GB:
+
+```
+npm run sandbox:up
+```
+
 Then start the API, and the worker in a second terminal:
 
 ```
@@ -94,6 +100,8 @@ Logs are written to the terminal, one JSON object per line. Every response has a
 | `npm run dev` | Starts the API and restarts it on changes |
 | `npm run worker:dev` | Starts the worker, which does the analysis, and restarts it on changes |
 | `npm run moderator:create -- <name>` | Creates a moderator, or gives one a new password |
+| `npm run sandbox:up`, `npm run sandbox:down` | Starts or stops the sandbox containers |
+| `npm run test:sandbox` | Attacks and tests a separate copy of the sandbox; needs Docker |
 | `npm run db:deploy` | Creates or updates the database tables |
 | `npm start` | Starts the API without watching for changes |
 | `npm test` | Runs the server tests that don't need PostgreSQL or Redis |

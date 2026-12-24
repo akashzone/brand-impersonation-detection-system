@@ -1,6 +1,6 @@
 # ADR-006: Long-running sandbox container, recycled
 
-**Status:** Accepted, 2026-12-23 (D4). Must be reviewed again before the sandbox is built in Phase 8.
+**Status:** Accepted, 2026-12-23 (D4). Reviewed in Phase 8: see [ADR-019](019-sandbox-restarts-after-each-job.md).
 
 ## Context
 

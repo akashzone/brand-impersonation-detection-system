@@ -120,6 +120,7 @@ async function runPipeline({
     assessment: assessRisk({ results, community: communityResult }),
     results,
     durations,
+    screenshots: page.value?.screenshots ?? [],
   };
 }
 

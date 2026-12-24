@@ -58,6 +58,23 @@ jobs:
         if: failure()
         run: docker compose --env-file server/.env.example logs
 
+  # Attacks the real sandbox containers. Uses only our own test pages and never
+  # opens a real scam website.
+  sandbox:
+    name: Sandbox attack tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:sandbox
+
   # Separate from the tests, because a newly published warning can make this
   # fail without any change to our code.
   audit:

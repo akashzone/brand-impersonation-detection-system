@@ -9,9 +9,9 @@ const { createVirusTotal } = require('./m2-reputation/virus-total');
 const { createDomainModule } = require('./m3-domains');
 const { createRdapClient } = require('./m3-domains/rdap');
 const { createCommunityModule } = require('./m5-community');
-const { placeholderModule } = require('./placeholder');
-
-const NOT_BUILT = 'This check is not available in this version.';
+const { createSandboxModule } = require('./m4-sandbox');
+const { createSandboxClient } = require('./m4-sandbox/client');
+const { cleanScreenshot } = require('./m4-sandbox/screenshot');
 
 function createModules({ env, logger, database, redis }) {
   const cache = createCache(redis, logger);
@@ -35,7 +35,11 @@ function createModules({ env, logger, database, redis }) {
       }),
     }),
     m3: createDomainModule({ getRegistration: createRdapClient({ cache, logger }) }),
-    m4: placeholderModule('M4', NOT_BUILT),
+    m4: createSandboxModule({
+      openPages: createSandboxClient({ url: env.SANDBOX_URL }),
+      cleanScreenshot,
+      logger,
+    }),
     m5: createCommunityModule({ database }),
   };
 }

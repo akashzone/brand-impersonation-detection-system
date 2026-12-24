@@ -10,7 +10,7 @@ module.exports = [
   // Backend and root configuration files: Node.js with CommonJS.
   // The React client will get its own block in Phase 10.
   {
-    files: ['*.js', 'server/**/*.js', 'shared/**/*.js'],
+    files: ['*.js', 'server/**/*.js', 'shared/**/*.js', 'sandbox/**/*.js'],
     languageOptions: {
       sourceType: 'commonjs',
       globals: globals.node,
@@ -34,7 +34,7 @@ module.exports = [
 
   // Jest provides describe, it, expect and similar functions to test files.
   {
-    files: ['server/tests/**/*.js'],
+    files: ['server/tests/**/*.js', 'sandbox/tests/**/*.js'],
     languageOptions: { globals: globals.jest },
   },
 ];

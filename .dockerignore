@@ -1,0 +1,4 @@
+# Only what an image really needs may enter it. Secrets never do.
+*
+!sandbox/src
+!shared/public-address.js

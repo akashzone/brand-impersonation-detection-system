@@ -68,9 +68,9 @@ function score(observations) {
       virusTotalFinding(virusTotal, url),
       sharedFileFinding(url),
     ]),
-    ...attachmentNames.map(attachmentFinding),
-    ...files.flatMap(({ name, sha256, sourceUrl, virusTotal }) => [
-      attachmentFinding(name),
+    ...attachmentNames.map((name) => attachmentFinding(name)),
+    ...files.flatMap(({ name, kind, sha256, sourceUrl, virusTotal }) => [
+      attachmentFinding(name, kind),
       sharedFileFinding(sourceUrl, name),
       virusTotalFinding(virusTotal, `${name} (${sha256.slice(0, 12)}…)`),
     ]),

@@ -23,6 +23,11 @@ This document lists what we protect against and how. The controls in the first t
 | Moderator sign-in | Argon2 password hashes, hashed session tokens that end after 8 hours, HttpOnly and SameSite cookies, an origin check and 10 tries per 15 minutes | Offer a second factor |
 | Community moderation | Only published reports are ever read by an analysis; each decision needs a reason and is logged; real brands can't be reported | Judge evidence; that is the moderator's work |
 | Report sources | Stores a keyed hash instead of the reporter's address, different for each entity | Recognise one person who uses several networks |
+| Sandbox | Opens links in a container without secrets, special rights, a writable disk or a route to our services; it restarts after every job | Protect against a flaw in the Linux kernel or Docker |
+| Egress proxy | Connects only to public addresses on web ports; looks each name up once and uses that answer, also for every redirect | Judge public websites, or stop a page from sending data that it already has |
+| Sandbox answers | Checked against a schema, limited in size, and pictures are drawn again | Notice a page that lies about its own content |
+| Share links | 256 random bits, stored only as a hash, valid for at most 7 days, sent in the request body so they stay out of logs; shared reports don't show the report ID | Stop a person with the link from passing it on |
+| Clean-up | Deletes expired reports, links and sessions every 15 minutes, and messages of analyses that never finished | Remove copies in database backups |
 | CI permissions | The workflow can only read the code, uses no secrets, and pins each action to an exact commit | Review what a pinned action does |
 | Settings check | Stops the API at startup if a setting is wrong, without printing its value | Check that a secret is strong |
 

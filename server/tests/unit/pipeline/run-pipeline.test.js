@@ -1,4 +1,4 @@
-const { placeholderCommunity, placeholderModule } = require('../../../src/modules/placeholder');
+const { placeholderCommunity, placeholderModule } = require('../../helpers/placeholder-modules');
 const { runPipeline } = require('../../../src/pipeline/run-pipeline');
 const { fakeModules, result } = require('../../helpers/fake-modules');
 const { createTestLogger } = require('../../helpers/test-logger');

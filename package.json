@@ -7,7 +7,8 @@
     "node": "^22.13.0 || >=24"
   },
   "workspaces": [
-    "server"
+    "server",
+    "sandbox"
   ],
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -22,7 +23,7 @@
     "format:check": "prettier --check .",
     "dev": "npm run dev -w server",
     "start": "npm start -w server",
-    "test": "npm test -w server",
+    "test": "npm test -w server -w impersonation-sandbox",
     "services:up": "docker compose --env-file server/.env up -d --wait",
     "services:down": "docker compose --env-file server/.env down",
     "test:db": "npm run test:db -w server",
@@ -30,7 +31,10 @@
     "worker": "npm run worker -w server",
     "worker:dev": "npm run worker:dev -w server",
     "db:deploy": "npm run db:deploy -w server",
-    "moderator:create": "npm run moderator:create -w server --"
+    "moderator:create": "npm run moderator:create -w server --",
+    "sandbox:up": "npm run up -w impersonation-sandbox",
+    "sandbox:down": "npm run down -w impersonation-sandbox",
+    "test:sandbox": "npm run test:container -w impersonation-sandbox"
   },
   "overrides": {
     "@prisma/config": {

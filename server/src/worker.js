@@ -1,12 +1,14 @@
 const { Worker } = require('bullmq');
 const { loadEnvOrExit } = require('./config/env');
 const { QUEUE_NAME } = require('./jobs/analysis-queue');
+const { startCleanup } = require('./jobs/cleanup-queue');
 const { createAnalysisProcessor } = require('./jobs/process-analysis');
 const { createDatabase } = require('./lib/database');
 const { createLogger } = require('./lib/logger');
 const { createRedis } = require('./lib/redis');
 const { createModules } = require('./modules');
 const { createReportService } = require('./services/reports');
+const { createRetentionService } = require('./services/retention');
 
 const CONCURRENCY = 2;
 
@@ -42,10 +44,18 @@ worker.on('failed', async (job, error) => {
   }
 });
 
+const cleanup = startCleanup({
+  connection: redis,
+  cleanUp: createRetentionService({ database, reports, auditDays: env.AUDIT_RETENTION_DAYS }),
+  logger,
+});
+cleanup.catch((error) => logger.error({ err: error }, 'Could not plan the clean-up'));
+
 async function shutDown(signal) {
   logger.info(`${signal} received, finishing current jobs`);
   setTimeout(() => process.exit(1), 30_000).unref();
   await worker.close();
+  await cleanup.then((stop) => stop()).catch(() => {});
   redis.disconnect();
   await database.$disconnect();
   logger.info('Worker stopped');

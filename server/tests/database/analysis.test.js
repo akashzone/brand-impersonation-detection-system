@@ -90,6 +90,23 @@ describe('an analysis from start to finish', () => {
     expect(log.output()).not.toContain('private-message');
   });
 
+  it('returns the pictures of a report, and only to that report', async () => {
+    const picture = { url: 'https://a.example/', image: Buffer.from('picture') };
+    const collect = async () => ({ screenshots: [picture] });
+    startWorker(fakeModules({ m4: { collect } }));
+
+    const id = await submitAndWait();
+    const { screenshots } = (await request(app).get(`/api/reports/${id}`)).body;
+    const path = `/api/reports/${id}/screenshots/${screenshots[0].id}`;
+
+    expect(screenshots).toEqual([{ id: expect.any(String), url: picture.url }]);
+    const response = await request(app).get(path);
+    expect(response.headers['content-type']).toBe('image/jpeg');
+    expect(response.body).toEqual(picture.image);
+    const other = path.replace(id, '00000000-0000-4000-8000-000000000000');
+    expect((await request(app).get(other)).status).toBe(404);
+  });
+
   it('shows a report only when it is finished', async () => {
     const id = await reports.create({ message: MESSAGE });
 

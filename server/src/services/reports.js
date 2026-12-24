@@ -10,6 +10,7 @@ const HOUR_MS = 60 * 60 * 1000;
 
 const WITH_RESULTS = {
   modules: { include: { evidence: { orderBy: { position: 'asc' } } } },
+  screenshots: { select: { id: true, url: true } },
 };
 
 // Turns database rows into the report that the API returns. Raw observations
@@ -46,6 +47,7 @@ function toPublicReport(row) {
     completenessNote: row.isComplete ? null : INCOMPLETE_TEXT,
     modules,
     community: row.community,
+    screenshots: row.screenshots,
     createdAt: row.createdAt,
     completedAt: row.completedAt,
     expiresAt: row.expiresAt,
@@ -85,6 +87,14 @@ function createReportService({ database, retentionHours = 24, now = () => new Da
       return row && toPublicReport(row);
     },
 
+    async getScreenshot(reportId, id) {
+      const row = await database.pageScreenshot.findFirst({
+        where: { id, reportId, report: { expiresAt: { gt: now() } } },
+        select: { image: true },
+      });
+      return row && Buffer.from(row.image);
+    },
+
     // Returns the submitted message, or null if there is nothing left to do.
     async start(id) {
       const { count } = await database.analysisReport.updateMany({
@@ -100,11 +110,12 @@ function createReportService({ database, retentionHours = 24, now = () => new Da
     },
 
     // Saves the results and deletes the message, both or neither.
-    async complete(id, { assessment, results, durations }) {
+    async complete(id, { assessment, results, durations, screenshots = [] }) {
       const byModule = Object.fromEntries(results.map((result) => [result.module, result]));
 
       await database.$transaction([
         database.moduleResult.deleteMany({ where: { reportId: id } }),
+        database.pageScreenshot.deleteMany({ where: { reportId: id } }),
         database.analysisReport.update({
           where: { id },
           data: {
@@ -116,6 +127,7 @@ function createReportService({ database, retentionHours = 24, now = () => new Da
             isComplete: assessment.isComplete,
             community: assessment.community,
             completedAt: now(),
+            screenshots: { create: screenshots },
             modules: {
               create: assessment.modules.map((item) => ({
                 module: item.module,
@@ -151,4 +163,4 @@ function createReportService({ database, retentionHours = 24, now = () => new Da
   };
 }
 
-module.exports = { createReportService, toPublicReport };
+module.exports = { WITH_RESULTS, createReportService, toPublicReport };

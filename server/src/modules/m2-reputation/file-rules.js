@@ -32,8 +32,10 @@ function fileKind(name) {
   return Object.keys(fileTypes).find((kind) => fileTypes[kind].includes(extension)) ?? null;
 }
 
-function attachmentFinding(name) {
-  const rule = RULES[fileKind(name)];
+// realKind is known when the sandbox saw the first bytes of the file. It wins
+// over a harmless name such as "brief.pdf".
+function attachmentFinding(name, realKind = null) {
+  const rule = RULES[fileKind(name)] ?? RULES[realKind];
   return rule ? { ...rule, subject: name } : null;
 }
 

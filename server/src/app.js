@@ -11,11 +11,13 @@ const { communityRoutes } = require('./api/routes/community');
 const { healthRoutes } = require('./api/routes/health');
 const { moderationRoutes } = require('./api/routes/moderation');
 const { reportRoutes } = require('./api/routes/reports');
+const { sharedRoutes } = require('./api/routes/shared');
 const { createAnalysisService } = require('./services/analysis');
 const { createCommunityService } = require('./services/community');
 const { createModerationService } = require('./services/moderation');
 const { createModeratorService } = require('./services/moderators');
 const { createReportService } = require('./services/reports');
+const { createShareService } = require('./services/share-links');
 
 // Far more than a collaboration message needs, but small enough that large
 // requests can't fill the server's memory.
@@ -34,12 +36,14 @@ function createApp({
   rateLimitRedis,
   sourceHashSecret = randomBytes(32).toString('hex'),
   trustedProxies = 0,
+  retentionHours,
   secureCookies = true,
 }) {
   const app = express();
   app.set('trust proxy', trustedProxies);
   const limiter = createRateLimiters({ redis: rateLimitRedis });
-  const reports = createReportService({ database });
+  const reports = createReportService({ database, retentionHours });
+  const shares = createShareService({ database, retentionHours });
   const analysis = createAnalysisService({ reports, queue });
   const community = createCommunityService({ database, sourceHashSecret });
   const moderators = createModeratorService({ database });
@@ -69,7 +73,8 @@ function createApp({
 
   app.use('/api/health', healthRoutes({ database, redis }));
   app.use('/api/analysis', analysisRoutes({ analysis, reports, limiter }));
-  app.use('/api/reports', reportRoutes({ reports, limiter }));
+  app.use('/api/reports', reportRoutes({ reports, shares, limiter }));
+  app.use('/api/shared', sharedRoutes({ shares, limiter }));
   app.use('/api/community', communityRoutes({ community, limiter }));
   app.use(
     '/api/moderation',

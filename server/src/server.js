@@ -37,6 +37,7 @@ const app = createApp({
   rateLimitRedis: redis,
   sourceHashSecret: env.SOURCE_HASH_SECRET,
   trustedProxies: env.TRUSTED_PROXIES,
+  retentionHours: env.REPORT_RETENTION_HOURS,
   secureCookies: env.NODE_ENV === 'production',
 });
 

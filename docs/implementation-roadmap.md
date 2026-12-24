@@ -2,7 +2,7 @@
 
 Phases are done in order, one approved task at a time. The reasons for this order are in [ADR-008](decisions/008-roadmap-order.md).
 
-**Current position:** Phase 7 is done. Phase 8, the sandbox, is next.
+**Current position:** Phase 9 is done. Phase 10, the frontend, is next.
 
 | Phase | Goal | Needs an API key | Status |
 |---|---|---|---|
@@ -14,8 +14,8 @@ Phases are done in order, one approved task at a time. The reasons for this orde
 | 5 | M3 domain analysis | No | Done; the brand list still needs checking by hand |
 | 6 | M2 link and file reputation | VirusTotal, Safe Browsing | Done; not yet tried with real keys |
 | 7 | M5 community database and moderation | No | Done |
-| 8 | M4 sandbox | No | Not started |
-| 9 | PDF, share links, retention | No | Not started |
+| 8 | M4 sandbox | No | Done |
+| 9 | PDF, share links, retention | No | Done |
 | 10 | Frontend | No | Not started |
 | 11 | Evaluation and hardening | All of the above | Not started |
 
@@ -115,19 +115,19 @@ The proposal applies the distance rule only to brand names of five or more chara
 
 ## Phase 8: M4 sandbox
 
-- [ ] Detailed design, including a second look at [ADR-006](decisions/006-sandbox-container-model.md), approved first
-- [ ] Hardened container, isolated networks and egress proxy
-- [ ] Attack test suite passing before any page analysis is built
-- [ ] Redirects, login forms, brand mismatch, downloads and screenshots
-- [ ] Cloaking check
+- [x] Detailed design, including a second look at [ADR-006](decisions/006-sandbox-container-model.md), approved first
+- [x] Hardened container, isolated networks and egress proxy
+- [x] Attack test suite passing before any page analysis is built
+- [x] Redirects, login forms, brand mismatch, downloads and screenshots
+- [x] Cloaking check
 
 **Done when:** the network layer blocks every attack test and all rules in proposal Table 4.5 work on local test pages. CI never opens live phishing sites.
 
 ## Phase 9: Report outputs
 
-- [ ] PDF export
-- [ ] Expiring share links, with the token kept out of the logged path
-- [ ] Retention cleanup job
+- [x] PDF export
+- [x] Expiring share links, with the token kept out of the logged path
+- [x] Retention cleanup job
 
 **Done when:** a report can be exported, shared, expired and deleted, with a test for each.
 

@@ -1,4 +1,4 @@
-const { unavailable } = require('./module-outcomes');
+const { unavailable } = require('../../src/modules/module-outcomes');
 
 // Stands in for a module that is not built or is switched off. It says
 // UNAVAILABLE, never NOT_APPLICABLE, so the report shows that it is missing.

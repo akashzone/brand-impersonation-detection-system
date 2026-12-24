@@ -66,6 +66,13 @@ const envSchema = z.object({
   SAFE_BROWSING_API_KEY: optionalKey,
   VIRUSTOTAL_API_KEY: optionalKey,
 
+  // Where the sandbox listens. If it isn't running, M4 reports that no link was opened.
+  SANDBOX_URL: serviceUrl(['http:'], 'http://127.0.0.1:8090').default('http://127.0.0.1:8090'),
+
+  // How long an unshared report is kept, and how long the audit log is.
+  REPORT_RETENTION_HOURS: z.coerce.number().int().min(1).max(168).default(24),
+  AUDIT_RETENTION_DAYS: z.coerce.number().int().min(1).max(3650).default(180),
+
   // Turns visitor addresses into codes that can't be turned back.
   SOURCE_HASH_SECRET: optionalKey,
   // How many of our own proxies stand before the API. Only then may we believe

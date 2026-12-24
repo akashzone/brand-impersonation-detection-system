@@ -30,8 +30,23 @@ All addresses start with `/api`. Requests and responses are JSON unless noted. E
 | `POST /api/analysis/screenshot` | Submits a form with an image in `screenshot` and optionally `senderEmail`. PNG, JPEG or WebP, at most 5 MB. |
 | `GET /api/analysis/:id` | Returns `status` (`QUEUED`, `PROCESSING`, `COMPLETED`, `FAILED`) and `stage` (`EXTRACTING`, `CHECKING`, `SCORING`) |
 | `GET /api/reports/:id` | Returns the finished report |
+| `GET /api/reports/:id/screenshots/:screenshotId` | Returns the picture of an opened page as JPEG |
+| `GET /api/reports/:id/pdf` | Returns the report as a PDF |
+| `DELETE /api/reports/:id` | Deletes the report now |
+| `POST /api/reports/:id/share-links` | Takes `{ "days": 1 }` (1 to 7) and returns a `token` that is shown only once |
+| `DELETE /api/reports/:id/share-links` | Ends all share links of the report |
 
 One visitor can submit 20 messages an hour.
+
+## Shared reports
+
+The token goes in the request body, so that it never appears in a log.
+
+| Request | Does |
+|---|---|
+| `POST /api/shared` | Takes `{ token }` and returns the report without its ID |
+| `POST /api/shared/screenshot` | Takes `{ token, screenshotId }` and returns the picture |
+| `POST /api/shared/pdf` | Takes `{ token }` and returns the PDF |
 
 ## Community
 

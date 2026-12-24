@@ -17,6 +17,9 @@ describe('loadEnv', () => {
       LOG_LEVEL: 'info',
       GEMINI_MODEL: 'gemini-flash-latest',
       TRUSTED_PROXIES: 0,
+      REPORT_RETENTION_HOURS: 24,
+      AUDIT_RETENTION_DAYS: 180,
+      SANDBOX_URL: 'http://127.0.0.1:8090',
     });
   });
 

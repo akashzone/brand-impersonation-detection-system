@@ -55,6 +55,8 @@ model AnalysisReport {
   expiresAt     DateTime
   input         TemporaryInput?
   modules       ModuleResult[]
+  screenshots   PageScreenshot[]
+  shareLinks    ReportShareLink[]
 
   @@index([expiresAt])
 }
@@ -69,6 +71,17 @@ model TemporaryInput {
   createdAt   DateTime       @default(now())
 
   @@index([createdAt])
+}
+
+// A picture of a page that the sandbox opened.
+model PageScreenshot {
+  id       String         @id @default(uuid(4)) @db.Uuid
+  reportId String         @db.Uuid
+  report   AnalysisReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  url      String
+  image    Bytes
+
+  @@index([reportId])
 }
 
 model ModuleResult {
@@ -101,6 +114,19 @@ model EvidenceItem {
   subject        String?
 
   @@index([moduleResultId])
+}
+
+// Lets someone else read a report until the link expires.
+model ReportShareLink {
+  // Only the hash, so that a copy of the database contains no working links.
+  tokenHash String         @id
+  reportId  String         @db.Uuid
+  report    AnalysisReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  createdAt DateTime       @default(now())
+  expiresAt DateTime
+
+  @@index([reportId])
+  @@index([expiresAt])
 }
 
 // What happened and when. Never contains message content.
