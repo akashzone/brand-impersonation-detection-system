@@ -83,9 +83,11 @@ risk = 0.35 × M2 + 0.30 × M3 + 0.20 × M4 + 0.15 × M1
 ```
 
 1. Calculate the weighted score. A module without a score counts as 0, and weights never change.
-2. Round half up to a whole number.
+2. Round half up to a whole number, so 33.5 becomes 34.
 3. Choose the tier: 0–33 UNVERIFIED, 34–66 CAUTION, 67–100 HIGH_RISK.
 4. Apply community escalation. One published match raises the tier by one level. Three or more independent reports set it to HIGH_RISK. Escalation never lowers a tier or changes the number.
+
+Weights are whole percentages, and the total is added up in hundredths of a point. With ordinary decimals, a total of exactly 33.5 can come out as 33.49999999999999 and get the wrong tier. The Python evaluation must calculate the same way. It also can't use Python's `round()`, which turns 66.5 into 66 instead of 67.
 
 The scoring code doesn't use Express, the database or the network, so the evaluation can replay it on saved results.
 
