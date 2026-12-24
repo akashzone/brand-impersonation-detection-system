@@ -1,6 +1,8 @@
 const { createApp } = require('./app');
 const { loadEnv } = require('./config/env');
+const { createDatabase } = require('./lib/database');
 const { createLogger } = require('./lib/logger');
+const { createRedis } = require('./lib/redis');
 
 const SHUTDOWN_TIMEOUT_MS = 10_000;
 
@@ -15,15 +17,27 @@ function loadEnvOrExit() {
   }
 }
 
-const { HOST, PORT, CLIENT_ORIGIN, LOG_LEVEL } = loadEnvOrExit();
-const logger = createLogger({ level: LOG_LEVEL });
+const env = loadEnvOrExit();
+const { HOST, PORT } = env;
+const logger = createLogger({ level: env.LOG_LEVEL });
 
-const server = createApp({ clientOrigin: CLIENT_ORIGIN, logger }).listen(PORT, HOST, (error) => {
+// The API starts even if these are down. GET /api/health then reports it.
+const database = createDatabase(env.DATABASE_URL);
+const redis = createRedis(env.REDIS_URL, logger);
+
+// Open connections would keep the process running after it should have ended.
+async function closeConnections() {
+  redis.disconnect();
+  await database.$disconnect();
+}
+
+const app = createApp({ clientOrigin: env.CLIENT_ORIGIN, logger, database, redis });
+
+const server = app.listen(PORT, HOST, (error) => {
   // Express 5 also calls this when starting fails, e.g. if the port is in use.
   if (error) {
     logger.error({ err: error }, 'Could not start the API');
-    process.exitCode = 1;
-    return;
+    process.exit(1);
   }
   logger.info(`API listening on http://${HOST}:${PORT}`);
 });
@@ -32,7 +46,11 @@ const server = createApp({ clientOrigin: CLIENT_ORIGIN, logger }).listen(PORT, H
 function shutDown(signal) {
   logger.info(`${signal} received, shutting down`);
 
-  server.close(() => logger.info('API stopped'));
+  // Requests in progress may still need the connections, so close those last.
+  server.close(async () => {
+    await closeConnections();
+    logger.info('API stopped');
+  });
 
   // Don't wait forever for a stuck request. unref() lets the process exit
   // earlier if everything has already finished.

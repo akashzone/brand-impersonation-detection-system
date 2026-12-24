@@ -16,6 +16,15 @@ function isWebOrigin(value) {
   return /^https?:/.test(value) && URL.canParse(value) && new URL(value).origin === value;
 }
 
+// Accepts an address that starts with one of the given protocols. The message
+// must not repeat the address, because it can contain a password.
+function serviceUrl(protocols, example) {
+  const message = `must be set to an address such as ${example}`;
+  return z
+    .string(message)
+    .refine((value) => URL.canParse(value) && protocols.includes(new URL(value).protocol), message);
+}
+
 const envSchema = z.object({
   // If this is forgotten, we get the strict production behaviour, not the
   // development behaviour that shows internal details.
@@ -33,6 +42,14 @@ const envSchema = z.object({
     .string()
     .refine(isWebOrigin, 'must be a web address without a path, such as http://localhost:5173')
     .default('http://localhost:5173'),
+
+  // These two have no default. A wrong guess would connect to nothing, or to
+  // the wrong service.
+  DATABASE_URL: serviceUrl(
+    ['postgresql:', 'postgres:'],
+    'postgresql://user:password@127.0.0.1:5433/name',
+  ),
+  REDIS_URL: serviceUrl(['redis:', 'rediss:'], 'redis://127.0.0.1:6380'),
 
   // Messages less serious than this are not written. debug writes the most.
   LOG_LEVEL: z

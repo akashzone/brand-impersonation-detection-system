@@ -1,6 +1,6 @@
 const { createDatabase } = require('../../src/lib/database');
 
-// These tests need a running PostgreSQL, so "npm test" leaves them out. They
+// These tests need the local services, so "npm test" leaves them out. They
 // only read, because DATABASE_URL may point to your development database.
 const { DATABASE_URL } = process.env;
 

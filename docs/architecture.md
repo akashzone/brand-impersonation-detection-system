@@ -1,6 +1,6 @@
 # Architecture
 
-This document describes the planned design. So far, only the basic API, its error responses and its request protections have been built. The reasons behind each choice are in the [decision records](decisions/README.md).
+This document describes the planned design. So far, only the basic API, its error responses, its request protections and its health check have been built. The reasons behind each choice are in the [decision records](decisions/README.md).
 
 ## Overview
 
@@ -46,6 +46,16 @@ Every error has the same JSON format:
 ```
 
 `code` is a fixed name for the frontend to check. `message` is for people to read. If something unexpected fails, the visitor sees only a general message, and the details go to the server log.
+
+## Health check
+
+`GET /api/health` asks PostgreSQL and Redis for a trivial answer and waits at most 2 seconds. It returns 200 if both answer and 503 if either doesn't:
+
+```json
+{ "status": "unavailable", "services": { "database": "up", "redis": "down" } }
+```
+
+The API starts even if a service is down, and reconnects by itself when the service returns.
 
 ## Detection modules
 

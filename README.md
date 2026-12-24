@@ -4,7 +4,7 @@ A web application that helps independent content creators check whether a brand 
 
 A creator pastes a message or uploads a screenshot. The system checks it with several independent signals and returns a risk report that shows the evidence behind the score.
 
-> **Status:** the foundation is being built. The API starts, but it has no features yet. See the [roadmap](docs/implementation-roadmap.md) for current progress.
+> **Status:** the foundation is being built. The API starts and can report its health, but it has no features yet. See the [roadmap](docs/implementation-roadmap.md) for current progress.
 
 ## What it checks
 
@@ -50,13 +50,13 @@ Open Docker Desktop, then start PostgreSQL and Redis:
 npm run services:up
 ```
 
-The API doesn't use them yet. Start the API:
+Then start the API:
 
 ```
 npm run dev
 ```
 
-It listens on http://127.0.0.1:3000 by default and restarts when you change a file. It has no endpoints yet, so every address answers with a 404 error in JSON. Press Ctrl+C to stop it.
+It listens on http://127.0.0.1:3000 by default and restarts when you change a file. Open http://127.0.0.1:3000/api/health to check that it can reach both services. That is the only endpoint so far; other addresses answer with a 404 error in JSON. Press Ctrl+C to stop it.
 
 ### Settings
 
@@ -67,10 +67,11 @@ It listens on http://127.0.0.1:3000 by default and restarts when you change a fi
 | `PORT` | `3000` | Port to listen on, from 1 to 65535 |
 | `CLIENT_ORIGIN` | `http://localhost:5173` | Address of the frontend, without a slash at the end; no other website can read API responses in a browser |
 | `POSTGRES_PASSWORD` | None, required by Docker Compose | Password for the PostgreSQL container, set when the database is first created |
-| `DATABASE_URL` | None | Address of the database, including the same password as `POSTGRES_PASSWORD` |
+| `DATABASE_URL` | None, required | Address of the database, including the same password as `POSTGRES_PASSWORD` |
+| `REDIS_URL` | None, required | Address of Redis |
 | `LOG_LEVEL` | `info` | How much to log: `debug` (most), `info`, `warn` or `error` (least) |
 
-The API checks its settings when it starts. `POSTGRES_PASSWORD` is checked by Docker Compose instead, and `DATABASE_URL` is used only by the database commands for now. If one is wrong, it stops and tells you which. A variable set in your terminal takes priority over the same one in `server/.env`.
+The API checks its settings when it starts. `POSTGRES_PASSWORD` is checked by Docker Compose instead. PostgreSQL stores its password when the database is first created, so changing `server/.env` later doesn't change the database. If one is wrong, it stops and tells you which. A variable set in your terminal takes priority over the same one in `server/.env`.
 
 Logs are written to the terminal, one JSON object per line. Every response has an `X-Request-Id` header, which matches the `requestId` in that request's log lines.
 
@@ -82,8 +83,8 @@ Logs are written to the terminal, one JSON object per line. Every response has a
 | `npm run services:down` | Stops them and keeps their data |
 | `npm run dev` | Starts the API and restarts it on changes |
 | `npm start` | Starts the API without watching for changes |
-| `npm test` | Runs the server tests that don't need a database |
-| `npm run test:db` | Runs the tests that need PostgreSQL; start the services first |
+| `npm test` | Runs the server tests that don't need PostgreSQL or Redis |
+| `npm run test:db` | Runs the tests that need PostgreSQL and Redis; start the services first |
 | `npm run db:migrate` | Updates the database after a change to `server/prisma/schema.prisma` |
 | `npm run lint` | Reports likely mistakes |
 | `npm run lint:fix` | Fixes the mistakes that can be fixed automatically |

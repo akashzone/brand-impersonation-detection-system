@@ -2,7 +2,7 @@
 
 Phases are done in order, one approved task at a time. The reasons for this order are in [ADR-008](decisions/008-roadmap-order.md).
 
-**Current position:** Phase 1. The Express application has validated settings, central error handling, security headers, CORS, size limits and structured logging. PostgreSQL and Redis run in Docker, and Prisma can query PostgreSQL. The health endpoint is next.
+**Current position:** Phase 1. The Express application has validated settings, central error handling, security headers, CORS, size limits and structured logging. PostgreSQL and Redis run in Docker, and the health endpoint checks both. The GitHub Actions workflow is next.
 
 | Phase | Goal | Needs an API key | Status |
 |---|---|---|---|
@@ -41,7 +41,7 @@ A phase is complete only when its tests have been run and pass.
 - [x] Structured logger that hides sensitive values
 - [x] Docker Compose with PostgreSQL (host port 5433) and Redis (host port 6380)
 - [x] Prisma setup
-- [ ] Health endpoint that checks PostgreSQL and Redis
+- [x] Health endpoint that checks PostgreSQL and Redis
 - [ ] GitHub Actions workflow
 
 **Done when:** the services start with one command, tests pass locally and in CI, and no secrets are in the repository.

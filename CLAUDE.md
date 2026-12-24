@@ -901,8 +901,8 @@ Status as of 2026-12-23 (see `docs/implementation-roadmap.md` for progress):
 - Repository: Git, npm workspaces, ESLint and Prettier configured; hosted on GitHub (public).
 - Research proposal: Kept locally at `docs/research-proposal.pdf` and ignored by Git, because it contains personal details.
 - Frontend: Not implemented.
-- Backend: Basic Express application with validated environment settings, central error handling, security headers, CORS, request size limits and structured logging; no endpoints yet.
-- Database: PostgreSQL and Redis run locally through Docker Compose; Prisma 7 is set up and tested, but the API doesn't use it yet and there are no tables.
+- Backend: Basic Express application with validated environment settings, central error handling, security headers, CORS, request size limits, structured logging and a health endpoint; no analysis endpoints yet.
+- Database: PostgreSQL and Redis run locally through Docker Compose; Prisma 7 is set up and tested, but used only by the health endpoint so far; there are no tables.
 - Detection modules: Not implemented.
 - Sandbox: Not implemented.
 - Testing: Jest and Supertest set up for the server.

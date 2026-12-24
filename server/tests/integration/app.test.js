@@ -1,12 +1,13 @@
 const { gzipSync } = require('node:zlib');
 const request = require('supertest');
 const { createApp } = require('../../src/app');
+const { createFakeServices } = require('../helpers/fake-services');
 const { createTestLogger } = require('../helpers/test-logger');
 
 const CLIENT_ORIGIN = 'http://localhost:5173';
 
-function testApp(logger = createTestLogger().logger) {
-  return createApp({ clientOrigin: CLIENT_ORIGIN, logger });
+function testApp(logger = createTestLogger().logger, services = createFakeServices()) {
+  return createApp({ clientOrigin: CLIENT_ORIGIN, logger, ...services });
 }
 
 describe('unknown addresses', () => {
@@ -160,5 +161,30 @@ describe('request logging', () => {
 
     expect(lines()).toHaveLength(1);
     expect(output()).not.toContain('private-message');
+  });
+});
+
+describe('GET /api/health', () => {
+  it('answers 200 when both services work', async () => {
+    const response = await request(testApp()).get('/api/health');
+
+    expect(response.status).toBe(200);
+    expect(response.headers['cache-control']).toBe('no-store');
+    expect(response.body).toEqual({ status: 'ok', services: { database: 'up', redis: 'up' } });
+  });
+
+  it('answers 503 when one is down, and keeps the reason in the log', async () => {
+    const { logger, output } = createTestLogger();
+    const services = createFakeServices();
+    services.redis.ping.mockRejectedValue(new Error('refused by 10.0.0.5:6379'));
+
+    const response = await request(testApp(logger, services)).get('/api/health');
+
+    expect(response.status).toBe(503);
+    expect(response.body).toEqual({
+      status: 'unavailable',
+      services: { database: 'up', redis: 'down' },
+    });
+    expect(output()).toContain('10.0.0.5');
   });
 });

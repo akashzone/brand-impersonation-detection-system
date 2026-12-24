@@ -1,8 +1,15 @@
 const { loadEnv } = require('../../../src/config/env');
 
+// The settings that have no default.
+const REQUIRED = {
+  DATABASE_URL: 'postgresql://user:pass@127.0.0.1:5433/name',
+  REDIS_URL: 'redis://127.0.0.1:6380',
+};
+
 describe('loadEnv', () => {
   it('uses safe defaults when nothing is set', () => {
-    expect(loadEnv({})).toEqual({
+    expect(loadEnv(REQUIRED)).toEqual({
+      ...REQUIRED,
       NODE_ENV: 'production',
       HOST: '127.0.0.1',
       PORT: 3000,
@@ -13,6 +20,7 @@ describe('loadEnv', () => {
 
   it('reads the given values and converts the port to a number', () => {
     const env = loadEnv({
+      ...REQUIRED,
       NODE_ENV: 'development',
       HOST: '0.0.0.0',
       PORT: '8080',
@@ -21,6 +29,7 @@ describe('loadEnv', () => {
     });
 
     expect(env).toEqual({
+      ...REQUIRED,
       NODE_ENV: 'development',
       HOST: '0.0.0.0',
       PORT: 8080,
@@ -30,7 +39,7 @@ describe('loadEnv', () => {
   });
 
   it.each(['1', '65535'])('accepts the port %s', (port) => {
-    expect(loadEnv({ PORT: port }).PORT).toBe(Number(port));
+    expect(loadEnv({ ...REQUIRED, PORT: port }).PORT).toBe(Number(port));
   });
 
   it.each(['', '0', '65536', '-1', '3000.5', '0x50', 'abc', '3000 '])(
@@ -65,6 +74,22 @@ describe('loadEnv', () => {
     expect(() => loadEnv({ CLIENT_ORIGIN: origin })).toThrow('CLIENT_ORIGIN must be a web address');
   });
 
+  it.each(['DATABASE_URL', 'REDIS_URL'])('requires %s', (name) => {
+    expect(() => loadEnv({ ...REQUIRED, [name]: undefined })).toThrow(`${name} must be set`);
+  });
+
+  it.each([
+    ['DATABASE_URL', ''],
+    ['DATABASE_URL', 'mysql://user:secret@127.0.0.1/name'],
+    ['DATABASE_URL', '127.0.0.1:5433/secret'],
+    ['REDIS_URL', 'http://:secret@127.0.0.1:6380'],
+  ])('rejects a wrong %s without showing it', (name, value) => {
+    const load = () => loadEnv({ ...REQUIRED, [name]: value });
+
+    expect(load).toThrow(`${name} must be set`);
+    expect(load).not.toThrow(/secret/);
+  });
+
   it('reports every problem in one error', () => {
     const load = () => loadEnv({ NODE_ENV: 'prod', HOST: '', PORT: 'abc' });
 
@@ -79,10 +104,10 @@ describe('loadEnv', () => {
   });
 
   it('leaves out variables that are not in the schema', () => {
-    expect(loadEnv({ PATH: '/usr/bin' })).not.toHaveProperty('PATH');
+    expect(loadEnv({ ...REQUIRED, PATH: '/usr/bin' })).not.toHaveProperty('PATH');
   });
 
   it('returns settings that cannot be changed', () => {
-    expect(Object.isFrozen(loadEnv({}))).toBe(true);
+    expect(Object.isFrozen(loadEnv(REQUIRED))).toBe(true);
   });
 });

@@ -12,6 +12,7 @@ This document lists what we protect against and how. The controls in the first t
 | Error handling | Never sends internal details to visitors | Remove secrets from an error's own message or stack, which go to the log |
 | Structured logging | Hides a fixed list of field names, up to two objects deep; leaves out request bodies, headers and query strings; copies only known fields from errors | Find private text inside a log message, an unlisted field or an address path |
 | Private local services | PostgreSQL and Redis accept connections from the development computer only | Protect them from other programs on that computer; Redis has no password |
+| Health endpoint | Shows only "up" or "down"; the reason goes to the log | Limit how often it is called; rate limiting comes in Phase 3 |
 | Settings check | Stops the API at startup if a setting is wrong, without printing its value | Check that a secret is strong |
 
 ## Trust zones
