@@ -17,3 +17,4 @@ Use Prisma 7.10.1 with the `prisma-client-js` generator. Pin `prisma`, `@prisma/
 - It works with our CommonJS server and needs no TypeScript.
 - Moving to Prisma 8 later is a separate task, and needs a newer Node.js first.
 - `npm audit` reports 4 high-severity warnings, all from the `prisma` command-line tool: `effect`, which it uses for its settings, and `mysql2`, a MySQL driver we don't use. The running server loads neither. Check again when CI is set up.
+- **Update, 2026-12-24:** `overrides` in the root `package.json` now move both packages to patched versions, and the warnings are gone. Remove the overrides when Prisma itself uses patched versions.

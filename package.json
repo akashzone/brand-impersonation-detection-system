@@ -27,5 +27,13 @@
     "services:down": "docker compose --env-file server/.env down",
     "test:db": "npm run test:db -w server",
     "db:migrate": "npm run db:migrate -w server"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.6"
+    },
+    "prisma": {
+      "mysql2": "3.27.0"
+    }
   }
 }

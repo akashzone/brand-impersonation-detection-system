@@ -91,6 +91,10 @@ Logs are written to the terminal, one JSON object per line. Every response has a
 | `npm run format` | Rewrites files in the standard layout |
 | `npm run format:check` | Reports layout problems without changing files |
 
+### Automatic checks
+
+GitHub Actions runs [these checks](.github/workflows/ci.yml) after every push to `main` and on every pull request: lint, format, both sets of tests, and a real start of the API, on Node.js 22 and 24. A separate job fails if a package used by the application has a known high-severity vulnerability.
+
 ### Local services
 
 | Service | Address | Data |

@@ -905,7 +905,7 @@ Status as of 2026-12-23 (see `docs/implementation-roadmap.md` for progress):
 - Database: PostgreSQL and Redis run locally through Docker Compose; Prisma 7 is set up and tested, but used only by the health endpoint so far; there are no tables.
 - Detection modules: Not implemented.
 - Sandbox: Not implemented.
-- Testing: Jest and Supertest set up for the server.
+- Testing: Jest and Supertest set up for the server; GitHub Actions workflow written, first run pending.
 - Deployment: Not configured.
 
 Do not mark features as completed unless they have actually been implemented and tested.

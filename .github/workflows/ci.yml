@@ -1,0 +1,75 @@
+# Checks every push to main and every pull request on GitHub's computers.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# The workflow only reads the code, so it gets no permission to change it.
+permissions:
+  contents: read
+
+# A newer push to the same branch cancels the older run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (Node ${{ matrix.node }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # The versions that package.json says we support.
+        node: [22, 24]
+    steps:
+      # Actions are pinned to an exact commit. A version tag can be moved to
+      # different code later, but a commit can't.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+
+      # The same steps as in the README, so this also tests the instructions.
+      # The example file holds only a throwaway local password.
+      - run: cp server/.env.example server/.env
+      - run: npm run services:up
+      - run: npm run test:db
+
+      - name: Start the API and check its health
+        run: |
+          npm start &
+          curl --fail --silent --show-error --retry 10 --retry-delay 1 --retry-all-errors \
+            http://127.0.0.1:3000/api/health
+
+      - name: Show service logs
+        if: failure()
+        run: docker compose --env-file server/.env.example logs
+
+  # Separate from the tests, because a newly published warning can make this
+  # fail without any change to our code.
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      # Leaves out tools used only for development, such as Jest.
+      - run: npm audit --omit=dev --audit-level=high

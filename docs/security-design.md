@@ -13,6 +13,8 @@ This document lists what we protect against and how. The controls in the first t
 | Structured logging | Hides a fixed list of field names, up to two objects deep; leaves out request bodies, headers and query strings; copies only known fields from errors | Find private text inside a log message, an unlisted field or an address path |
 | Private local services | PostgreSQL and Redis accept connections from the development computer only | Protect them from other programs on that computer; Redis has no password |
 | Health endpoint | Shows only "up" or "down"; the reason goes to the log | Limit how often it is called; rate limiting comes in Phase 3 |
+| Dependency audit | GitHub Actions fails if a package used by the application has a known high-severity vulnerability | Find unknown vulnerabilities, or warnings in development tools such as Jest |
+| CI permissions | The workflow can only read the code, uses no secrets, and pins each action to an exact commit | Review what a pinned action does |
 | Settings check | Stops the API at startup if a setting is wrong, without printing its value | Check that a secret is strong |
 
 ## Trust zones

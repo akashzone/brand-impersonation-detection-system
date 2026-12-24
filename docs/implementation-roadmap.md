@@ -2,7 +2,7 @@
 
 Phases are done in order, one approved task at a time. The reasons for this order are in [ADR-008](decisions/008-roadmap-order.md).
 
-**Current position:** Phase 1. The Express application has validated settings, central error handling, security headers, CORS, size limits and structured logging. PostgreSQL and Redis run in Docker, and the health endpoint checks both. The GitHub Actions workflow is next.
+**Current position:** Phase 1. The Express application has validated settings, central error handling, security headers, CORS, size limits and structured logging. PostgreSQL and Redis run in Docker, and the health endpoint checks both. The GitHub Actions workflow is written and needs its first run on GitHub.
 
 | Phase | Goal | Needs an API key | Status |
 |---|---|---|---|
