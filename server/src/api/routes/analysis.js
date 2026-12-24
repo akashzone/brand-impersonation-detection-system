@@ -1,7 +1,8 @@
 const express = require('express');
 const { AppError } = require('../../lib/errors');
+const { screenshotUpload } = require('../middleware/screenshot-upload');
 const { validate } = require('../middleware/validate');
-const { reportId, submitMessage } = require('../schemas/analysis');
+const { reportId, submitMessage, submitScreenshot } = require('../schemas/analysis');
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -17,6 +18,17 @@ function analysisRoutes({ analysis, reports, limiter }) {
   router.post('/', submitLimit, validate('body', submitMessage), async (req, res) => {
     accepted(res, await analysis.submit(req.valid.body, req.log));
   });
+
+  router.post(
+    '/screenshot',
+    submitLimit,
+    screenshotUpload,
+    validate('body', submitScreenshot),
+    async (req, res) => {
+      const input = { ...req.valid.body, screenshot: req.file.buffer };
+      accepted(res, await analysis.submit(input, req.log));
+    },
+  );
 
   // The frontend asks this repeatedly until the analysis is finished.
   router.get('/:id', readLimit, validate('params', reportId), async (req, res) => {

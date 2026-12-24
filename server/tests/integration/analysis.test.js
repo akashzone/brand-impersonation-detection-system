@@ -56,6 +56,31 @@ describe('POST /api/analysis', () => {
     expect(services.database.analysisReport.create).not.toHaveBeenCalled();
   });
 
+  describe('with a screenshot', () => {
+    const PNG = Buffer.from('89504e470d0a1a0a00', 'hex');
+    const upload = (buffer, name = 'a.png') =>
+      request(app).post('/api/analysis/screenshot').attach('screenshot', buffer, name);
+
+    it('accepts an image', async () => {
+      const response = await upload(PNG).field('senderEmail', '');
+
+      expect(response.status).toBe(202);
+      const { data } = services.database.analysisReport.create.mock.calls[0][0];
+      expect(data.input.create.screenshot).toEqual(PNG);
+    });
+
+    it.each([
+      ['a program named like an image', () => upload(Buffer.from('MZ program')), 415],
+      ['an SVG, which can contain scripts', () => upload(Buffer.from('<svg/>'), 'a.svg'), 415],
+      ['a file above 5 MB', () => upload(Buffer.alloc(5 * 1024 * 1024 + 1)), 413],
+      ['two files', () => upload(PNG).attach('screenshot', PNG, 'b.png'), 400],
+      ['no file', () => request(app).post('/api/analysis/screenshot').field('x', '1'), 400],
+    ])('refuses %s', async (_name, send, status) => {
+      expect((await send()).status).toBe(status);
+      expect(queue.add).not.toHaveBeenCalled();
+    });
+  });
+
   it('deletes the message again when the queue is down', async () => {
     queue.add.mockRejectedValue(new Error('refused'));
 

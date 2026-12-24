@@ -1,0 +1,359 @@
+{
+  "note": "Written from general knowledge on 2026-12-24. Every domain must be confirmed on the brand's own website before the evaluation.",
+  "verified": false,
+  "brands": [
+    {
+      "name": "Nike",
+      "aliases": [],
+      "labels": ["nike"],
+      "domains": ["nike.com"]
+    },
+    {
+      "name": "Adidas",
+      "aliases": [],
+      "labels": ["adidas"],
+      "domains": ["adidas.com", "adidas.co.in"]
+    },
+    {
+      "name": "Puma",
+      "aliases": [],
+      "labels": ["puma"],
+      "domains": ["puma.com"]
+    },
+    {
+      "name": "Reebok",
+      "aliases": [],
+      "labels": ["reebok"],
+      "domains": ["reebok.com"]
+    },
+    {
+      "name": "Gymshark",
+      "aliases": [],
+      "labels": ["gymshark"],
+      "domains": ["gymshark.com"]
+    },
+    {
+      "name": "Lululemon",
+      "aliases": [],
+      "labels": ["lululemon"],
+      "domains": ["lululemon.com"]
+    },
+    {
+      "name": "Under Armour",
+      "aliases": [],
+      "labels": ["underarmour"],
+      "domains": ["underarmour.com"]
+    },
+    {
+      "name": "MuscleBlaze",
+      "aliases": [],
+      "labels": ["muscleblaze"],
+      "domains": ["muscleblaze.com"]
+    },
+    {
+      "name": "Optimum Nutrition",
+      "aliases": [],
+      "labels": ["optimumnutrition"],
+      "domains": ["optimumnutrition.com"]
+    },
+    {
+      "name": "Myprotein",
+      "aliases": [],
+      "labels": ["myprotein"],
+      "domains": ["myprotein.com"]
+    },
+    {
+      "name": "Decathlon",
+      "aliases": [],
+      "labels": ["decathlon"],
+      "domains": ["decathlon.com", "decathlon.in"]
+    },
+    {
+      "name": "Nykaa",
+      "aliases": [],
+      "labels": ["nykaa"],
+      "domains": ["nykaa.com", "nykaafashion.com"]
+    },
+    {
+      "name": "Mamaearth",
+      "aliases": [],
+      "labels": ["mamaearth"],
+      "domains": ["mamaearth.in"]
+    },
+    {
+      "name": "Sugar Cosmetics",
+      "aliases": [],
+      "labels": ["sugarcosmetics"],
+      "domains": ["sugarcosmetics.com"]
+    },
+    {
+      "name": "L'Oréal",
+      "aliases": ["L'Oreal", "Loreal"],
+      "labels": ["loreal"],
+      "domains": ["loreal.com"]
+    },
+    {
+      "name": "Maybelline",
+      "aliases": [],
+      "labels": ["maybelline"],
+      "domains": ["maybelline.com", "maybelline.co.in"]
+    },
+    {
+      "name": "Sephora",
+      "aliases": [],
+      "labels": ["sephora"],
+      "domains": ["sephora.com"]
+    },
+    {
+      "name": "The Ordinary",
+      "aliases": [],
+      "labels": ["theordinary"],
+      "domains": ["theordinary.com"]
+    },
+    {
+      "name": "Cetaphil",
+      "aliases": [],
+      "labels": ["cetaphil"],
+      "domains": ["cetaphil.com", "cetaphil.in"]
+    },
+    {
+      "name": "Neutrogena",
+      "aliases": [],
+      "labels": ["neutrogena"],
+      "domains": ["neutrogena.com"]
+    },
+    {
+      "name": "Nivea",
+      "aliases": [],
+      "labels": ["nivea"],
+      "domains": ["nivea.com", "nivea.in"]
+    },
+    {
+      "name": "Zomato",
+      "aliases": [],
+      "labels": ["zomato"],
+      "domains": ["zomato.com"]
+    },
+    {
+      "name": "Swiggy",
+      "aliases": [],
+      "labels": ["swiggy"],
+      "domains": ["swiggy.com"]
+    },
+    {
+      "name": "Nestlé",
+      "aliases": ["Nestle"],
+      "labels": ["nestle"],
+      "domains": ["nestle.com", "nestle.in"]
+    },
+    {
+      "name": "Coca-Cola",
+      "aliases": [],
+      "labels": ["cocacola", "coca-cola"],
+      "domains": ["coca-cola.com", "coca-colacompany.com"]
+    },
+    {
+      "name": "Pepsi",
+      "aliases": ["PepsiCo"],
+      "labels": ["pepsi", "pepsico"],
+      "domains": ["pepsi.com", "pepsico.com"]
+    },
+    {
+      "name": "Red Bull",
+      "aliases": [],
+      "labels": ["redbull"],
+      "domains": ["redbull.com"]
+    },
+    {
+      "name": "Starbucks",
+      "aliases": [],
+      "labels": ["starbucks"],
+      "domains": ["starbucks.com", "starbucks.in"]
+    },
+    {
+      "name": "McDonald's",
+      "aliases": ["McDonalds"],
+      "labels": ["mcdonalds"],
+      "domains": ["mcdonalds.com"]
+    },
+    {
+      "name": "H&M",
+      "aliases": [],
+      "labels": ["hm"],
+      "domains": ["hm.com"]
+    },
+    {
+      "name": "Zara",
+      "aliases": [],
+      "labels": ["zara"],
+      "domains": ["zara.com"]
+    },
+    {
+      "name": "Myntra",
+      "aliases": [],
+      "labels": ["myntra"],
+      "domains": ["myntra.com"]
+    },
+    {
+      "name": "Levi's",
+      "aliases": ["Levis"],
+      "labels": ["levis", "levi"],
+      "domains": ["levi.com", "levi.in"]
+    },
+    {
+      "name": "Uniqlo",
+      "aliases": [],
+      "labels": ["uniqlo"],
+      "domains": ["uniqlo.com"]
+    },
+    {
+      "name": "Shein",
+      "aliases": [],
+      "labels": ["shein"],
+      "domains": ["shein.com"]
+    },
+    {
+      "name": "Amazon",
+      "aliases": [],
+      "labels": ["amazon"],
+      "domains": ["amazon.com", "amazon.in", "amazon.co.uk", "amazon.de"],
+      "isPlatform": true
+    },
+    {
+      "name": "Flipkart",
+      "aliases": [],
+      "labels": ["flipkart"],
+      "domains": ["flipkart.com"]
+    },
+    {
+      "name": "Samsung",
+      "aliases": [],
+      "labels": ["samsung"],
+      "domains": ["samsung.com"]
+    },
+    {
+      "name": "Apple",
+      "aliases": [],
+      "labels": ["apple", "icloud"],
+      "domains": ["apple.com", "icloud.com"],
+      "isPlatform": true
+    },
+    {
+      "name": "Sony",
+      "aliases": [],
+      "labels": ["sony"],
+      "domains": ["sony.com", "sony.co.in"]
+    },
+    {
+      "name": "GoPro",
+      "aliases": [],
+      "labels": ["gopro"],
+      "domains": ["gopro.com"]
+    },
+    {
+      "name": "Adobe",
+      "aliases": [],
+      "labels": ["adobe"],
+      "domains": ["adobe.com"],
+      "isPlatform": true
+    },
+    {
+      "name": "Canva",
+      "aliases": [],
+      "labels": ["canva"],
+      "domains": ["canva.com"],
+      "isPlatform": true
+    },
+    {
+      "name": "Google",
+      "aliases": [],
+      "labels": ["google", "gmail"],
+      "domains": [
+        "google.com",
+        "google.co.in",
+        "gmail.com",
+        "goo.gl",
+        "forms.gle",
+        "youtube.com",
+        "youtu.be"
+      ],
+      "isPlatform": true
+    },
+    {
+      "name": "YouTube",
+      "aliases": [],
+      "labels": ["youtube"],
+      "domains": ["youtube.com", "youtu.be"],
+      "isPlatform": true
+    },
+    {
+      "name": "Instagram",
+      "aliases": [],
+      "labels": ["instagram"],
+      "domains": ["instagram.com"],
+      "isPlatform": true
+    },
+    {
+      "name": "Facebook",
+      "aliases": [],
+      "labels": ["facebook"],
+      "domains": ["facebook.com", "fb.com"],
+      "isPlatform": true
+    },
+    {
+      "name": "Meta",
+      "aliases": [],
+      "labels": ["meta"],
+      "domains": ["meta.com", "facebook.com", "instagram.com"],
+      "isPlatform": true
+    },
+    {
+      "name": "TikTok",
+      "aliases": [],
+      "labels": ["tiktok"],
+      "domains": ["tiktok.com"],
+      "isPlatform": true
+    },
+    {
+      "name": "WhatsApp",
+      "aliases": [],
+      "labels": ["whatsapp"],
+      "domains": ["whatsapp.com", "wa.me"],
+      "isPlatform": true
+    },
+    {
+      "name": "PayPal",
+      "aliases": [],
+      "labels": ["paypal"],
+      "domains": ["paypal.com", "paypal.me"],
+      "isPlatform": true
+    },
+    {
+      "name": "Microsoft",
+      "aliases": [],
+      "labels": ["microsoft", "outlook"],
+      "domains": ["microsoft.com", "office.com", "live.com", "outlook.com"],
+      "isPlatform": true
+    },
+    {
+      "name": "Dropbox",
+      "aliases": [],
+      "labels": ["dropbox"],
+      "domains": ["dropbox.com"],
+      "isPlatform": true
+    },
+    {
+      "name": "Netflix",
+      "aliases": [],
+      "labels": ["netflix"],
+      "domains": ["netflix.com"]
+    },
+    {
+      "name": "Spotify",
+      "aliases": [],
+      "labels": ["spotify"],
+      "domains": ["spotify.com"],
+      "isPlatform": true
+    }
+  ]
+}

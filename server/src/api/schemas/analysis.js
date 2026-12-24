@@ -13,6 +13,11 @@ const submitMessage = z.strictObject({
   senderEmail,
 });
 
+const submitScreenshot = z.strictObject({
+  // A form sends an empty field as empty text.
+  senderEmail: z.preprocess((value) => value || undefined, senderEmail),
+});
+
 const reportId = z.strictObject({ id: z.uuid('must be a report ID') });
 
-module.exports = { MESSAGE_LIMIT, reportId, senderEmail, submitMessage };
+module.exports = { MESSAGE_LIMIT, reportId, submitMessage, submitScreenshot };

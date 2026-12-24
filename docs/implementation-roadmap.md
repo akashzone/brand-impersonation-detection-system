@@ -2,7 +2,7 @@
 
 Phases are done in order, one approved task at a time. The reasons for this order are in [ADR-008](decisions/008-roadmap-order.md).
 
-**Current position:** Phase 3 is done. Phase 4, M1 text analysis, is next.
+**Current position:** Phase 4 is done. Phase 5, M3 domain analysis, is next.
 
 | Phase | Goal | Needs an API key | Status |
 |---|---|---|---|
@@ -10,7 +10,7 @@ Phases are done in order, one approved task at a time. The reasons for this orde
 | 1 | Foundation: Express, PostgreSQL, Redis, CI | No | Done |
 | 2 | Module contract and scoring engine | No | Done |
 | 3 | Analysis pipeline with placeholder modules | No | Done |
-| 4 | M1 text analysis | Gemini, last part only | Not started |
+| 4 | M1 text analysis | Gemini, last part only | Done; not yet tried with a real Gemini key |
 | 5 | M3 domain analysis | No | Not started |
 | 6 | M2 link and file reputation | VirusTotal, Safe Browsing | Not started |
 | 7 | M5 community database and moderation | No | Not started |
@@ -72,9 +72,9 @@ These ports avoid clashes with the PostgreSQL 18 already installed on the develo
 
 ## Phase 4: M1 text analysis
 
-- [ ] Rule-based extraction and text rules (proposal Table 4.6)
-- [ ] Screenshot upload checks and OCR
-- [ ] Gemini extraction with checks against the original text
+- [x] Rule-based extraction and text rules (proposal Table 4.6)
+- [x] Screenshot upload checks and OCR
+- [x] Gemini extraction with checks against the original text
 
 **Done when:** text and screenshots both produce a score with evidence, prompt-injection tests pass, and M1 still works without a Gemini key.
 

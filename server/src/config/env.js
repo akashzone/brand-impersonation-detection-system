@@ -25,6 +25,13 @@ function serviceUrl(protocols, example) {
     .refine((value) => URL.canParse(value) && protocols.includes(new URL(value).protocol), message);
 }
 
+// A key that may be missing. The module that needs it then says so in its result.
+const optionalKey = z
+  .string()
+  .trim()
+  .transform((value) => value || undefined)
+  .optional();
+
 const envSchema = z.object({
   // If this is forgotten, we get the strict production behaviour, not the
   // development behaviour that shows internal details.
@@ -50,6 +57,10 @@ const envSchema = z.object({
     'postgresql://user:password@127.0.0.1:5433/name',
   ),
   REDIS_URL: serviceUrl(['redis:', 'rediss:'], 'redis://127.0.0.1:6380'),
+
+  // Without this key, M1 uses its fixed rules only.
+  GEMINI_API_KEY: optionalKey,
+  GEMINI_MODEL: z.string().trim().min(1, 'must not be empty').default('gemini-flash-latest'),
 
   // Messages less serious than this are not written. debug writes the most.
   LOG_LEVEL: z

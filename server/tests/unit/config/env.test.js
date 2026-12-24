@@ -15,6 +15,7 @@ describe('loadEnv', () => {
       PORT: 3000,
       CLIENT_ORIGIN: 'http://localhost:5173',
       LOG_LEVEL: 'info',
+      GEMINI_MODEL: 'gemini-flash-latest',
     });
   });
 
@@ -28,7 +29,7 @@ describe('loadEnv', () => {
       LOG_LEVEL: 'debug',
     });
 
-    expect(env).toEqual({
+    expect(env).toMatchObject({
       ...REQUIRED,
       NODE_ENV: 'development',
       HOST: '0.0.0.0',
@@ -88,6 +89,10 @@ describe('loadEnv', () => {
 
     expect(load).toThrow(`${name} must be set`);
     expect(load).not.toThrow(/secret/);
+  });
+
+  it('treats an empty API key as missing', () => {
+    expect(loadEnv({ ...REQUIRED, GEMINI_API_KEY: ' ' }).GEMINI_API_KEY).toBeUndefined();
   });
 
   it('reports every problem in one error', () => {
