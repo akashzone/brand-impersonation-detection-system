@@ -1,17 +1,10 @@
 const { createDatabase } = require('../../src/lib/database');
 
-// These tests need the local services, so "npm test" leaves them out. They
-// only read, because DATABASE_URL may point to your development database.
+// These tests need the local services, so "npm test" leaves them out.
 const { DATABASE_URL } = process.env;
 
 describe('createDatabase', () => {
   let database;
-
-  beforeAll(() => {
-    if (!DATABASE_URL) {
-      throw new Error('Set DATABASE_URL in server/.env before running the database tests');
-    }
-  });
 
   afterEach(async () => {
     await database?.$disconnect();

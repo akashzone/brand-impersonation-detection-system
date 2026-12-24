@@ -2,14 +2,14 @@
 
 Phases are done in order, one approved task at a time. The reasons for this order are in [ADR-008](decisions/008-roadmap-order.md).
 
-**Current position:** Phase 2 is done. Phase 3, the analysis pipeline, is next.
+**Current position:** Phase 3 is done. Phase 4, M1 text analysis, is next.
 
 | Phase | Goal | Needs an API key | Status |
 |---|---|---|---|
 | 0 | Decisions and documentation | No | Done |
 | 1 | Foundation: Express, PostgreSQL, Redis, CI | No | Done |
 | 2 | Module contract and scoring engine | No | Done |
-| 3 | Analysis pipeline with placeholder modules | No | Not started |
+| 3 | Analysis pipeline with placeholder modules | No | Done |
 | 4 | M1 text analysis | Gemini, last part only | Not started |
 | 5 | M3 domain analysis | No | Not started |
 | 6 | M2 link and file reputation | VirusTotal, Safe Browsing | Not started |
@@ -61,12 +61,12 @@ These ports avoid clashes with the PostgreSQL 18 already installed on the develo
 
 ## Phase 3: Analysis pipeline
 
-- [ ] Database tables for reports, module results, evidence and audit logs
-- [ ] Submit, status and report endpoints
-- [ ] BullMQ queue and worker
-- [ ] Four-stage pipeline with placeholder modules that return UNAVAILABLE
-- [ ] Rate limiting, job timeouts and retries
-- [ ] `docs/database-design.md` and `docs/api-documentation.md`
+- [x] Database tables for reports, module results, evidence and audit logs
+- [x] Submit, status and report endpoints
+- [x] BullMQ queue and worker
+- [x] Four-stage pipeline with placeholder modules that return UNAVAILABLE
+- [x] Rate limiting, job timeouts and retries
+- [x] `docs/database-design.md` and `docs/api-documentation.md`
 
 **Done when:** a Postman request produces a saved report marked "Incomplete analysis", and a test proves that message text isn't logged.
 

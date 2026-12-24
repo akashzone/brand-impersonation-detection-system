@@ -74,4 +74,15 @@ function loadEnv(source = process.env) {
   return Object.freeze(result.data);
 }
 
-module.exports = { loadEnv };
+// Stops the program straight away if a setting is wrong, instead of failing later.
+function loadEnvOrExit() {
+  try {
+    return loadEnv();
+  } catch (error) {
+    // Plain text, because the logger needs these settings before it can start.
+    console.error(error.message);
+    process.exit(1);
+  }
+}
+
+module.exports = { loadEnv, loadEnvOrExit };

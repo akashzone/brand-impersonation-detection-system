@@ -14,12 +14,6 @@ describe('GET /api/health with real connections', () => {
   let redis;
   let log;
 
-  beforeAll(() => {
-    if (!DATABASE_URL || !REDIS_URL) {
-      throw new Error('Set DATABASE_URL and REDIS_URL in server/.env before running these tests');
-    }
-  });
-
   beforeEach(() => {
     log = createTestLogger();
   });

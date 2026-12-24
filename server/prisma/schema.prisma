@@ -1,4 +1,4 @@
-// Describes the database tables. The first tables are added in Phase 3.
+// Describes the database tables. After a change, run: npm run db:migrate
 
 generator client {
   // Creates plain CommonJS JavaScript, which is what the server uses. Prisma's
@@ -9,4 +9,112 @@ generator client {
 datasource db {
   // The address comes from DATABASE_URL, through prisma.config.js.
   provider = "postgresql"
+}
+
+enum ReportStatus {
+  QUEUED
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum RiskTier {
+  UNVERIFIED
+  CAUTION
+  HIGH_RISK
+}
+
+enum ModuleName {
+  M1
+  M2
+  M3
+  M4
+}
+
+enum ModuleStatus {
+  APPLIED
+  NOT_APPLICABLE
+  UNAVAILABLE
+  INCONCLUSIVE
+  FAILED
+}
+
+// One analysis. It never holds the message itself.
+model AnalysisReport {
+  // Random, because anyone who knows the ID can read the report.
+  id            String          @id @default(uuid(4)) @db.Uuid
+  status        ReportStatus    @default(QUEUED)
+  stage         String?
+  score         Int?
+  tier          RiskTier?
+  tierFromScore RiskTier?
+  isComplete    Boolean?
+  community     Json?
+  createdAt     DateTime        @default(now())
+  completedAt   DateTime?
+  expiresAt     DateTime
+  input         TemporaryInput?
+  modules       ModuleResult[]
+
+  @@index([expiresAt])
+}
+
+// The submitted message. Deleted as soon as the analysis ends.
+model TemporaryInput {
+  reportId    String         @id @db.Uuid
+  report      AnalysisReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  message     String?
+  senderEmail String?
+  screenshot  Bytes?
+  createdAt   DateTime       @default(now())
+
+  @@index([createdAt])
+}
+
+model ModuleResult {
+  id           String         @id @default(uuid(4)) @db.Uuid
+  reportId     String         @db.Uuid
+  report       AnalysisReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  module       ModuleName
+  status       ModuleStatus
+  score        Int?
+  weight       Int
+  points       Float
+  explanation  String
+  // Raw facts, kept so that the evaluation can calculate the score again.
+  observations Json
+  checkedAt    DateTime?
+  durationMs   Int?
+  evidence     EvidenceItem[]
+
+  @@unique([reportId, module])
+}
+
+model EvidenceItem {
+  id             String       @id @default(uuid(4)) @db.Uuid
+  moduleResultId String       @db.Uuid
+  moduleResult   ModuleResult @relation(fields: [moduleResultId], references: [id], onDelete: Cascade)
+  position       Int
+  ruleId         String
+  points         Int
+  description    String
+  subject        String?
+
+  @@index([moduleResultId])
+}
+
+// What happened and when. Never contains message content.
+model AuditLog {
+  id         String   @id @default(uuid(4)) @db.Uuid
+  action     String
+  // The kind and ID of what the action was about.
+  targetType String
+  targetId   String?
+  // "system", or the ID of a moderator.
+  actor      String
+  details    Json?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([targetType, targetId])
 }

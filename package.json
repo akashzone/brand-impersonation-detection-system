@@ -26,7 +26,10 @@
     "services:up": "docker compose --env-file server/.env up -d --wait",
     "services:down": "docker compose --env-file server/.env down",
     "test:db": "npm run test:db -w server",
-    "db:migrate": "npm run db:migrate -w server"
+    "db:migrate": "npm run db:migrate -w server",
+    "worker": "npm run worker -w server",
+    "worker:dev": "npm run worker:dev -w server",
+    "db:deploy": "npm run db:deploy -w server"
   },
   "overrides": {
     "@prisma/config": {

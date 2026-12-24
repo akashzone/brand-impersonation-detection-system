@@ -50,13 +50,23 @@ Open Docker Desktop, then start PostgreSQL and Redis:
 npm run services:up
 ```
 
-Then start the API:
+Create the database tables:
+
+```
+npm run db:deploy
+```
+
+Then start the API, and the worker in a second terminal:
 
 ```
 npm run dev
 ```
 
-It listens on http://127.0.0.1:3000 by default and restarts when you change a file. Open http://127.0.0.1:3000/api/health to check that it can reach both services. That is the only endpoint so far; other addresses answer with a 404 error in JSON. Press Ctrl+C to stop it.
+```
+npm run worker:dev
+```
+
+It listens on http://127.0.0.1:3000 by default and restarts when you change a file. Open http://127.0.0.1:3000/api/health to check that it can reach both services. The [API documentation](docs/api-documentation.md) lists all endpoints. Press Ctrl+C to stop it.
 
 ### Settings
 
@@ -82,6 +92,8 @@ Logs are written to the terminal, one JSON object per line. Every response has a
 | `npm run services:up` | Starts PostgreSQL and Redis, and waits until they are ready |
 | `npm run services:down` | Stops them and keeps their data |
 | `npm run dev` | Starts the API and restarts it on changes |
+| `npm run worker:dev` | Starts the worker, which does the analysis, and restarts it on changes |
+| `npm run db:deploy` | Creates or updates the database tables |
 | `npm start` | Starts the API without watching for changes |
 | `npm test` | Runs the server tests that don't need PostgreSQL or Redis |
 | `npm run test:db` | Runs the tests that need PostgreSQL and Redis; start the services first |
@@ -110,10 +122,11 @@ Only your computer can connect to them. The ports differ from the usual 5432 and
 - [Roadmap and progress](docs/implementation-roadmap.md)
 - [Security design](docs/security-design.md)
 - [Decision records](docs/decisions/README.md)
+- [Database design](docs/database-design.md)
+- [API documentation](docs/api-documentation.md)
 
 The design follows an academic research proposal. It contains personal details, so it is kept out of this repository.
 
-The database design and API documentation will be added in Phase 3, when there is something to describe.
 
 ## Use of third-party services
 

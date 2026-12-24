@@ -45,6 +45,7 @@ jobs:
       # The example file holds only a throwaway local password.
       - run: cp server/.env.example server/.env
       - run: npm run services:up
+      - run: npm run db:deploy
       - run: npm run test:db
 
       - name: Start the API and check its health

@@ -1,0 +1,19 @@
+# Database design
+
+The tables are defined in [schema.prisma](../server/prisma/schema.prisma). Changes are recorded as migration files in `server/prisma/migrations`.
+
+| Table | Holds | Deleted |
+|---|---|---|
+| `AnalysisReport` | Status, score, tier and community result of one analysis | When it expires, 24 hours after submission |
+| `TemporaryInput` | The submitted message, sender and screenshot | As soon as the analysis ends |
+| `ModuleResult` | One row for each of M1 to M4 in a report | With the report |
+| `EvidenceItem` | The findings behind a module's points | With the module result |
+| `AuditLog` | What happened and when, without message content | To be agreed with the guide |
+
+## Choices worth knowing
+
+- **Report IDs are random.** There are no accounts, so anyone who knows an ID can read that report.
+- **The message has its own table.** Deleting it can't damage the report, and no report query can return it by accident.
+- **Results are saved and the message is deleted in one transaction**, so both happen or neither does.
+- **Observations are stored but never returned by the API.** They let the evaluation calculate a score again later.
+- **Database tests use a separate database**, `impersonation_test`, which the tests create themselves.
