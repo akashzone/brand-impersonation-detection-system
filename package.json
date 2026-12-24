@@ -22,6 +22,8 @@
     "format:check": "prettier --check .",
     "dev": "npm run dev -w server",
     "start": "npm start -w server",
-    "test": "npm test -w server"
+    "test": "npm test -w server",
+    "services:up": "docker compose --env-file server/.env up -d --wait",
+    "services:down": "docker compose --env-file server/.env down"
   }
 }

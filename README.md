@@ -36,13 +36,21 @@ The system never says that an offer is safe. An AI model helps to extract names 
 
 ## Setup
 
-You need Node.js 22.13 or later in the 22 series, or Node.js 24 or later. From the project root, run:
+You need Node.js 22.13 or later in the 22 series, or Node.js 24 or later, and Docker Desktop. From the project root, run:
 
 ```
 npm install
 ```
 
-This installs the development tools and links the `server` workspace. Copy `server/.env.example` to `server/.env`, and change the values if you need to. Then start the API:
+This installs the development tools and links the `server` workspace. Copy `server/.env.example` to `server/.env`, and change the values if you need to.
+
+Open Docker Desktop, then start PostgreSQL and Redis:
+
+```
+npm run services:up
+```
+
+The API doesn't use them yet. Start the API:
 
 ```
 npm run dev
@@ -58,9 +66,10 @@ It listens on http://127.0.0.1:3000 by default and restarts when you change a fi
 | `HOST` | `127.0.0.1` | Address to listen on; the default accepts connections from your computer only |
 | `PORT` | `3000` | Port to listen on, from 1 to 65535 |
 | `CLIENT_ORIGIN` | `http://localhost:5173` | Address of the frontend, without a slash at the end; no other website can read API responses in a browser |
+| `POSTGRES_PASSWORD` | None, required by Docker Compose | Password for the PostgreSQL container, set when the database is first created |
 | `LOG_LEVEL` | `info` | How much to log: `debug` (most), `info`, `warn` or `error` (least) |
 
-The API checks these when it starts. If one is wrong, it stops and tells you which. A variable set in your terminal takes priority over the same one in `server/.env`.
+The API checks its settings when it starts. `POSTGRES_PASSWORD` is checked by Docker Compose instead. If one is wrong, it stops and tells you which. A variable set in your terminal takes priority over the same one in `server/.env`.
 
 Logs are written to the terminal, one JSON object per line. Every response has an `X-Request-Id` header, which matches the `requestId` in that request's log lines.
 
@@ -68,6 +77,8 @@ Logs are written to the terminal, one JSON object per line. Every response has a
 
 | Command | What it does |
 |---|---|
+| `npm run services:up` | Starts PostgreSQL and Redis, and waits until they are ready |
+| `npm run services:down` | Stops them and keeps their data |
 | `npm run dev` | Starts the API and restarts it on changes |
 | `npm start` | Starts the API without watching for changes |
 | `npm test` | Runs the server tests |
@@ -75,6 +86,15 @@ Logs are written to the terminal, one JSON object per line. Every response has a
 | `npm run lint:fix` | Fixes the mistakes that can be fixed automatically |
 | `npm run format` | Rewrites files in the standard layout |
 | `npm run format:check` | Reports layout problems without changing files |
+
+### Local services
+
+| Service | Address | Data |
+|---|---|---|
+| PostgreSQL 18 | `127.0.0.1:5433` | User and database are both called `impersonation` |
+| Redis 8 | `127.0.0.1:6380` | No password |
+
+Only your computer can connect to them. The ports differ from the usual 5432 and 6379 so that they don't clash with other projects. These settings are for development only.
 
 ## Documentation
 

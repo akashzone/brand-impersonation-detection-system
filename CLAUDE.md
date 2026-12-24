@@ -902,7 +902,7 @@ Status as of 2026-12-23 (see `docs/implementation-roadmap.md` for progress):
 - Research proposal: Kept locally at `docs/research-proposal.pdf` and ignored by Git, because it contains personal details.
 - Frontend: Not implemented.
 - Backend: Basic Express application with validated environment settings, central error handling, security headers, CORS, request size limits and structured logging; no endpoints yet.
-- Database: Not configured.
+- Database: PostgreSQL and Redis run locally through Docker Compose; the server doesn't use them yet.
 - Detection modules: Not implemented.
 - Sandbox: Not implemented.
 - Testing: Jest and Supertest set up for the server.

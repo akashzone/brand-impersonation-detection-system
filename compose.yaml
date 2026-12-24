@@ -1,0 +1,48 @@
+# Local development services. Start them with: npm run services:up
+# The API itself runs directly on your computer with: npm run dev
+name: brand-impersonation
+
+services:
+  postgres:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_USER: impersonation
+      POSTGRES_DB: impersonation
+      # Read from server/.env. Only used when the database is first created.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?is missing. Copy server/.env.example to server/.env}
+    ports:
+      # 127.0.0.1 keeps the port private to this computer. Without it, Docker
+      # would accept connections from the whole network.
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      # While creating the database, PostgreSQL briefly runs without network
+      # access. Checking over the network avoids reporting "ready" too early.
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'impersonation']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    security_opt:
+      - no-new-privileges:true
+
+  redis:
+    image: redis:8.12.2-alpine
+    # Write each change to disk, so waiting jobs survive a restart.
+    command: ['redis-server', '--appendonly', 'yes']
+    ports:
+      # Redis has no password here, so it must stay private to this computer.
+      - '127.0.0.1:6380:6379'
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ['CMD-SHELL', 'redis-cli ping | grep -q PONG']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  postgres-data:
+  redis-data:

@@ -117,6 +117,7 @@ server/
     jobs/            queues and job processors
     lib/             errors, logger, URL and domain helpers
   tests/             unit, integration, security
+compose.yaml         PostgreSQL and Redis for development
 sandbox/             Playwright service and egress proxy (Phase 8)
 shared/              brand list and constants, as JSON
 evaluation/          Python research harness (Phase 11)
