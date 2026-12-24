@@ -18,6 +18,7 @@ This document lists what we protect against and how. The controls in the first t
 | Screenshot upload | Accepts one PNG, JPEG or WebP of up to 5 MB, judged by its first bytes; the worker limits its pixels and redraws it without metadata | Prove that the image library has no unknown weakness |
 | Message deletion | Deletes the message and screenshot in the same transaction that finishes the report | Remove copies in database backups |
 | AI extraction | Gives Gemini no tools; drops every value that isn't in the message; it can add findings but never remove one | Keep the text on our server: with a key set, message text is sent to Google |
+| Outside JSON services | RDAP servers must use HTTPS and a public address, checked again on every redirect and pinned to the checked address | Apply to submitted links; only the sandbox opens those |
 | CI permissions | The workflow can only read the code, uses no secrets, and pins each action to an exact commit | Review what a pinned action does |
 | Settings check | Stops the API at startup if a setting is wrong, without printing its value | Check that a secret is strong |
 

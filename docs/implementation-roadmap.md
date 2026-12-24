@@ -2,7 +2,7 @@
 
 Phases are done in order, one approved task at a time. The reasons for this order are in [ADR-008](decisions/008-roadmap-order.md).
 
-**Current position:** Phase 4 is done. Phase 5, M3 domain analysis, is next.
+**Current position:** Phase 5 is done. Phase 6, M2 link and file reputation, is next.
 
 | Phase | Goal | Needs an API key | Status |
 |---|---|---|---|
@@ -11,7 +11,7 @@ Phases are done in order, one approved task at a time. The reasons for this orde
 | 2 | Module contract and scoring engine | No | Done |
 | 3 | Analysis pipeline with placeholder modules | No | Done |
 | 4 | M1 text analysis | Gemini, last part only | Done; not yet tried with a real Gemini key |
-| 5 | M3 domain analysis | No | Not started |
+| 5 | M3 domain analysis | No | Done; the brand list still needs checking by hand |
 | 6 | M2 link and file reputation | VirusTotal, Safe Browsing | Not started |
 | 7 | M5 community database and moderation | No | Not started |
 | 8 | M4 sandbox | No | Not started |
@@ -80,12 +80,13 @@ These ports avoid clashes with the PostgreSQL 18 already installed on the develo
 
 ## Phase 5: M3 domain analysis
 
-- [ ] Domain normalisation with the Public Suffix List
-- [ ] Punycode and mixed-script detection
-- [ ] Levenshtein distance, written by hand
-- [ ] Brand-name combinations, other top-level domains and free-mail senders
-- [ ] RDAP lookup, caching and age scoring
-- [ ] First verified brand list
+- [x] Domain normalisation with the Public Suffix List
+- [x] Punycode and mixed-script detection
+- [x] Levenshtein distance, written by hand
+- [x] Brand-name combinations, other top-level domains and free-mail senders
+- [x] RDAP lookup, caching and age scoring
+- [x] First brand list, with 55 brands
+- [ ] Check every domain on the list on the brand's own website (`shared/brands.json`)
 
 **Done when:** every rule in proposal Table 4.4 is tested, including `nike.com.evil.xyz`.
 

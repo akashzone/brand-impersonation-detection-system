@@ -10,7 +10,7 @@ module.exports = [
   // Backend and root configuration files: Node.js with CommonJS.
   // The React client will get its own block in Phase 10.
   {
-    files: ['*.js', 'server/**/*.js'],
+    files: ['*.js', 'server/**/*.js', 'shared/**/*.js'],
     languageOptions: {
       sourceType: 'commonjs',
       globals: globals.node,

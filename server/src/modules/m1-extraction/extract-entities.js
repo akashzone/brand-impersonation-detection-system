@@ -10,7 +10,7 @@ const MAX_PER_KIND = 10;
 const ALL_EXTENSIONS = Object.values(fileTypes)
   .flat()
   .filter((extension) => extension !== 'com');
-const EMAIL = /[a-z0-9._%+-]{1,64}@(?:[a-z0-9-]{1,63}\.){1,8}[a-z]{2,24}/gi;
+const EMAIL = /[a-z0-9._%+-]{1,64}@(?:[\p{L}\p{N}-]{1,63}\.){1,8}[a-z]{2,24}/giu;
 const FULL_URL = /\bhttps?:\/\/[^\s<>"'`{}|\\^]{3,2048}/gi;
 const BARE_DOMAIN =
   /(?<![@\w./-])(?:[\p{L}\p{N}-]{1,63}\.){1,8}[a-z]{2,24}(?:\/[^\s<>"'`]{0,2000})?/giu;
