@@ -8,6 +8,11 @@ The tables are defined in [schema.prisma](../server/prisma/schema.prisma). Chang
 | `TemporaryInput` | The submitted message, sender and screenshot | As soon as the analysis ends |
 | `ModuleResult` | One row for each of M1 to M4 in a report | With the report |
 | `EvidenceItem` | The findings behind a module's points | With the module result |
+| `CommunityEntity` | A reported domain, email address, handle or name in standard form | – |
+| `CommunityReport` | One visitor's report, its status and the moderator's public summary | – |
+| `ModerationReview` | The decision log: who decided what and why | With the report |
+| `CorrectionRequest` | A request to correct a published record; the contact is removed when it is resolved | – |
+| `Moderator`, `ModeratorSession` | Accounts made by a script, and hashed session tokens | Sessions after 8 hours |
 | `AuditLog` | What happened and when, without message content | To be agreed with the guide |
 
 ## Choices worth knowing

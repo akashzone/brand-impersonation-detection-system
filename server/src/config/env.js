@@ -66,6 +66,12 @@ const envSchema = z.object({
   SAFE_BROWSING_API_KEY: optionalKey,
   VIRUSTOTAL_API_KEY: optionalKey,
 
+  // Turns visitor addresses into codes that can't be turned back.
+  SOURCE_HASH_SECRET: optionalKey,
+  // How many of our own proxies stand before the API. Only then may we believe
+  // the visitor address that a proxy passes on.
+  TRUSTED_PROXIES: z.coerce.number().int().min(0).max(5).default(0),
+
   // Messages less serious than this are not written. debug writes the most.
   LOG_LEVEL: z
     .enum(['debug', 'info', 'warn', 'error'], 'must be debug, info, warn or error')

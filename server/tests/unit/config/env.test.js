@@ -16,6 +16,7 @@ describe('loadEnv', () => {
       CLIENT_ORIGIN: 'http://localhost:5173',
       LOG_LEVEL: 'info',
       GEMINI_MODEL: 'gemini-flash-latest',
+      TRUSTED_PROXIES: 0,
     });
   });
 

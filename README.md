@@ -93,6 +93,7 @@ Logs are written to the terminal, one JSON object per line. Every response has a
 | `npm run services:down` | Stops them and keeps their data |
 | `npm run dev` | Starts the API and restarts it on changes |
 | `npm run worker:dev` | Starts the worker, which does the analysis, and restarts it on changes |
+| `npm run moderator:create -- <name>` | Creates a moderator, or gives one a new password |
 | `npm run db:deploy` | Creates or updates the database tables |
 | `npm start` | Starts the API without watching for changes |
 | `npm test` | Runs the server tests that don't need PostgreSQL or Redis |

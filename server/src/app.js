@@ -1,3 +1,4 @@
+const { randomBytes } = require('node:crypto');
 const cors = require('cors');
 const express = require('express');
 const helmet = require('helmet');
@@ -6,9 +7,14 @@ const { notFound } = require('./api/middleware/not-found');
 const { requestLogger } = require('./api/middleware/request-logger');
 const { createRateLimiters } = require('./api/middleware/rate-limit');
 const { analysisRoutes } = require('./api/routes/analysis');
+const { communityRoutes } = require('./api/routes/community');
 const { healthRoutes } = require('./api/routes/health');
+const { moderationRoutes } = require('./api/routes/moderation');
 const { reportRoutes } = require('./api/routes/reports');
 const { createAnalysisService } = require('./services/analysis');
+const { createCommunityService } = require('./services/community');
+const { createModerationService } = require('./services/moderation');
+const { createModeratorService } = require('./services/moderators');
 const { createReportService } = require('./services/reports');
 
 // Far more than a collaboration message needs, but small enough that large
@@ -19,11 +25,25 @@ const JSON_BODY_LIMIT = '100kb';
 // requests to the app directly, and each test can have its own fresh copy.
 //
 // Without rateLimitRedis, request counts are kept in memory.
-function createApp({ clientOrigin, logger, database, redis, queue, rateLimitRedis }) {
+function createApp({
+  clientOrigin,
+  logger,
+  database,
+  redis,
+  queue,
+  rateLimitRedis,
+  sourceHashSecret = randomBytes(32).toString('hex'),
+  trustedProxies = 0,
+  secureCookies = true,
+}) {
   const app = express();
+  app.set('trust proxy', trustedProxies);
   const limiter = createRateLimiters({ redis: rateLimitRedis });
   const reports = createReportService({ database });
   const analysis = createAnalysisService({ reports, queue });
+  const community = createCommunityService({ database, sourceHashSecret });
+  const moderators = createModeratorService({ database });
+  const moderation = createModerationService({ database });
 
   // First, so that every request is logged, including those rejected below.
   app.use(requestLogger(logger));
@@ -50,6 +70,11 @@ function createApp({ clientOrigin, logger, database, redis, queue, rateLimitRedi
   app.use('/api/health', healthRoutes({ database, redis }));
   app.use('/api/analysis', analysisRoutes({ analysis, reports, limiter }));
   app.use('/api/reports', reportRoutes({ reports, limiter }));
+  app.use('/api/community', communityRoutes({ community, limiter }));
+  app.use(
+    '/api/moderation',
+    moderationRoutes({ moderators, moderation, limiter, clientOrigin, secureCookies }),
+  );
 
   // These must stay last: Express runs middleware in the order it is added.
   app.use(notFound);

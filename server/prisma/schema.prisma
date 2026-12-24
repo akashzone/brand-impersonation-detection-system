@@ -118,3 +118,118 @@ model AuditLog {
   @@index([createdAt])
   @@index([targetType, targetId])
 }
+
+enum EntityType {
+  DOMAIN
+  EMAIL
+  HANDLE
+  NAME
+}
+
+enum CommunityCategory {
+  FITNESS
+  SKINCARE
+  FOOD
+  APPAREL
+  ALL
+}
+
+enum ModerationStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  PUBLISHED
+  REJECTED
+}
+
+enum ModerationDecision {
+  START_REVIEW
+  PUBLISH
+  REJECT
+  TAKE_DOWN
+  REOPEN
+}
+
+// Something that people reported, in standard form, so that "Evil.com" and
+// "www.evil.com" are the same entity.
+model CommunityEntity {
+  id          String              @id @default(uuid(4)) @db.Uuid
+  type        EntityType
+  value       String
+  createdAt   DateTime            @default(now())
+  reports     CommunityReport[]
+  corrections CorrectionRequest[]
+
+  @@unique([type, value])
+}
+
+model CommunityReport {
+  id            String             @id @default(uuid(4)) @db.Uuid
+  entityId      String             @db.Uuid
+  entity        CommunityEntity    @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  category      CommunityCategory
+  description   String
+  evidence      String
+  status        ModerationStatus   @default(SUBMITTED)
+  // Written by a moderator. The only text that the public can see.
+  publicSummary String?
+  // A moderator confirmed that this doesn't come from the same person as others.
+  isIndependent Boolean            @default(false)
+  // Recognises the same visitor without storing an address.
+  sourceHash    String
+  createdAt     DateTime           @default(now())
+  publishedAt   DateTime?
+  reviews       ModerationReview[]
+
+  // One visitor can report an entity only once.
+  @@unique([entityId, sourceHash])
+  @@index([status, createdAt])
+}
+
+// The decision log. Rows are only ever added.
+model ModerationReview {
+  id          String             @id @default(uuid(4)) @db.Uuid
+  reportId    String             @db.Uuid
+  report      CommunityReport    @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  moderatorId String             @db.Uuid
+  moderator   Moderator          @relation(fields: [moderatorId], references: [id])
+  decision    ModerationDecision
+  note        String
+  createdAt   DateTime           @default(now())
+
+  @@index([reportId])
+}
+
+// Someone says that a published record is wrong.
+model CorrectionRequest {
+  id           String          @id @default(uuid(4)) @db.Uuid
+  entityId     String          @db.Uuid
+  entity       CommunityEntity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  explanation  String
+  contact      String?
+  createdAt    DateTime        @default(now())
+  resolvedAt   DateTime?
+  resolvedById String?         @db.Uuid
+  resolution   String?
+
+  @@index([resolvedAt])
+}
+
+// Created with "npm run moderator:create". Nobody can sign up.
+model Moderator {
+  id           String             @id @default(uuid(4)) @db.Uuid
+  username     String             @unique
+  passwordHash String
+  createdAt    DateTime           @default(now())
+  sessions     ModeratorSession[]
+  reviews      ModerationReview[]
+}
+
+model ModeratorSession {
+  // A hash, so that a copy of the database can't be used to sign in.
+  tokenHash   String    @id
+  moderatorId String    @db.Uuid
+  moderator   Moderator @relation(fields: [moderatorId], references: [id], onDelete: Cascade)
+  expiresAt   DateTime
+
+  @@index([expiresAt])
+}

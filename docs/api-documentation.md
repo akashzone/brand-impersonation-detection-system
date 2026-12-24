@@ -32,3 +32,36 @@ All addresses start with `/api`. Requests and responses are JSON unless noted. E
 | `GET /api/reports/:id` | Returns the finished report |
 
 One visitor can submit 20 messages an hour.
+
+## Community
+
+| Request | Does |
+|---|---|
+| `POST /api/community/reports` | Reports `{ type, value, category, description, evidence }`. A moderator looks at it before it has any effect. |
+| `POST /api/community/search` | Returns published records about exactly this `{ type, value }` |
+| `POST /api/community/corrections` | Asks to correct a published record: `{ type, value, explanation, contact? }` |
+
+`type` is `DOMAIN`, `EMAIL`, `HANDLE` or `NAME`. `category` is `FITNESS`, `SKINCARE`, `FOOD`, `APPAREL` or `ALL`.
+
+## Moderation
+
+These need a signed-in moderator. Create one with `npm run moderator:create -- <username>`.
+
+| Request | Does |
+|---|---|
+| `POST /api/moderation/sign-in` | Takes `{ username, password }` and sets a cookie |
+| `POST /api/moderation/sign-out` | Ends the session |
+| `GET /api/moderation/me` | Returns who is signed in |
+| `GET /api/moderation/reports?status=&page=` | Lists reports, oldest first |
+| `GET /api/moderation/reports/:id` | Shows a report, its decision log and other reports about the same entity |
+| `POST /api/moderation/reports/:id/decisions` | Takes `{ decision, note }`; `PUBLISH` also needs `publicSummary` and `isIndependent` |
+| `GET /api/moderation/corrections` | Lists open correction requests |
+| `POST /api/moderation/corrections/:id/resolve` | Takes `{ resolution }` |
+
+| Decision | From | To |
+|---|---|---|
+| `START_REVIEW` | Submitted | Under review |
+| `PUBLISH` | Under review | Published |
+| `REJECT` | Submitted, under review | Rejected |
+| `TAKE_DOWN` | Published | Rejected |
+| `REOPEN` | Rejected | Under review |

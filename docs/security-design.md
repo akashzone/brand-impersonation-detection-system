@@ -20,6 +20,9 @@ This document lists what we protect against and how. The controls in the first t
 | AI extraction | Gives Gemini no tools; drops every value that isn't in the message; it can add findings but never remove one | Keep the text on our server: with a key set, message text is sent to Google |
 | Outside JSON services | RDAP servers must use HTTPS and a public address, checked again on every redirect and pinned to the checked address | Apply to submitted links; only the sandbox opens those |
 | Reputation lookups | Reads VirusTotal records only and never submits a link; a missing answer is shown as "not checked" | Keep links private from Google and VirusTotal: the link itself is sent to look it up |
+| Moderator sign-in | Argon2 password hashes, hashed session tokens that end after 8 hours, HttpOnly and SameSite cookies, an origin check and 10 tries per 15 minutes | Offer a second factor |
+| Community moderation | Only published reports are ever read by an analysis; each decision needs a reason and is logged; real brands can't be reported | Judge evidence; that is the moderator's work |
+| Report sources | Stores a keyed hash instead of the reporter's address, different for each entity | Recognise one person who uses several networks |
 | CI permissions | The workflow can only read the code, uses no secrets, and pins each action to an exact commit | Review what a pinned action does |
 | Settings check | Stops the API at startup if a setting is wrong, without printing its value | Check that a secret is strong |
 

@@ -29,7 +29,8 @@
     "db:migrate": "npm run db:migrate -w server",
     "worker": "npm run worker -w server",
     "worker:dev": "npm run worker:dev -w server",
-    "db:deploy": "npm run db:deploy -w server"
+    "db:deploy": "npm run db:deploy -w server",
+    "moderator:create": "npm run moderator:create -w server --"
   },
   "overrides": {
     "@prisma/config": {

@@ -22,6 +22,12 @@ async function closeConnections() {
   await database.$disconnect();
 }
 
+if (!env.SOURCE_HASH_SECRET) {
+  logger.warn(
+    'SOURCE_HASH_SECRET is not set: repeated community reports are found until a restart',
+  );
+}
+
 const app = createApp({
   clientOrigin: env.CLIENT_ORIGIN,
   logger,
@@ -29,6 +35,9 @@ const app = createApp({
   redis,
   queue,
   rateLimitRedis: redis,
+  sourceHashSecret: env.SOURCE_HASH_SECRET,
+  trustedProxies: env.TRUSTED_PROXIES,
+  secureCookies: env.NODE_ENV === 'production',
 });
 
 const server = app.listen(PORT, HOST, (error) => {

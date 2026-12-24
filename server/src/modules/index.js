@@ -8,11 +8,12 @@ const { createSafeBrowsing } = require('./m2-reputation/safe-browsing');
 const { createVirusTotal } = require('./m2-reputation/virus-total');
 const { createDomainModule } = require('./m3-domains');
 const { createRdapClient } = require('./m3-domains/rdap');
-const { placeholderCommunity, placeholderModule } = require('./placeholder');
+const { createCommunityModule } = require('./m5-community');
+const { placeholderModule } = require('./placeholder');
 
 const NOT_BUILT = 'This check is not available in this version.';
 
-function createModules({ env, logger, redis }) {
+function createModules({ env, logger, database, redis }) {
   const cache = createCache(redis, logger);
 
   return {
@@ -35,7 +36,7 @@ function createModules({ env, logger, redis }) {
     }),
     m3: createDomainModule({ getRegistration: createRdapClient({ cache, logger }) }),
     m4: placeholderModule('M4', NOT_BUILT),
-    m5: placeholderCommunity(),
+    m5: createCommunityModule({ database }),
   };
 }
 

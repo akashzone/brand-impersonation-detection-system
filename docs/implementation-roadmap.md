@@ -2,7 +2,7 @@
 
 Phases are done in order, one approved task at a time. The reasons for this order are in [ADR-008](decisions/008-roadmap-order.md).
 
-**Current position:** Phase 6 is done. Phase 7, the community database, is next.
+**Current position:** Phase 7 is done. Phase 8, the sandbox, is next.
 
 | Phase | Goal | Needs an API key | Status |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Phases are done in order, one approved task at a time. The reasons for this orde
 | 4 | M1 text analysis | Gemini, last part only | Done; not yet tried with a real Gemini key |
 | 5 | M3 domain analysis | No | Done; the brand list still needs checking by hand |
 | 6 | M2 link and file reputation | VirusTotal, Safe Browsing | Done; not yet tried with real keys |
-| 7 | M5 community database and moderation | No | Not started |
+| 7 | M5 community database and moderation | No | Done |
 | 8 | M4 sandbox | No | Not started |
 | 9 | PDF, share links, retention | No | Not started |
 | 10 | Frontend | No | Not started |
@@ -105,11 +105,11 @@ The proposal applies the distance rule only to brand names of five or more chara
 
 ## Phase 7: M5 community database
 
-- [ ] Community and moderator tables
-- [ ] Report submission with evidence
-- [ ] Moderator sign-in
-- [ ] Review workflow, decision log, corrections and takedowns
-- [ ] Lookup of published records and escalation
+- [x] Community and moderator tables
+- [x] Report submission with evidence
+- [x] Moderator sign-in
+- [x] Review workflow, decision log, corrections and takedowns
+- [x] Lookup of published records and escalation
 
 **Done when:** the whole moderation workflow can be demonstrated and tests prove that unpublished reports have no effect.
 
