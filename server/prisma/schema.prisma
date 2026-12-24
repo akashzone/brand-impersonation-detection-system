@@ -1,0 +1,12 @@
+// Describes the database tables. The first tables are added in Phase 3.
+
+generator client {
+  // Creates plain CommonJS JavaScript, which is what the server uses. Prisma's
+  // newer "prisma-client" generator creates TypeScript.
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  // The address comes from DATABASE_URL, through prisma.config.js.
+  provider = "postgresql"
+}

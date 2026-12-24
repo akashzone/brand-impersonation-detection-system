@@ -42,7 +42,7 @@ You need Node.js 22.13 or later in the 22 series, or Node.js 24 or later, and Do
 npm install
 ```
 
-This installs the development tools and links the `server` workspace. Copy `server/.env.example` to `server/.env`, and change the values if you need to.
+This installs the packages, links the `server` workspace and generates the Prisma database client. Copy `server/.env.example` to `server/.env`, and change the values if you need to.
 
 Open Docker Desktop, then start PostgreSQL and Redis:
 
@@ -67,9 +67,10 @@ It listens on http://127.0.0.1:3000 by default and restarts when you change a fi
 | `PORT` | `3000` | Port to listen on, from 1 to 65535 |
 | `CLIENT_ORIGIN` | `http://localhost:5173` | Address of the frontend, without a slash at the end; no other website can read API responses in a browser |
 | `POSTGRES_PASSWORD` | None, required by Docker Compose | Password for the PostgreSQL container, set when the database is first created |
+| `DATABASE_URL` | None | Address of the database, including the same password as `POSTGRES_PASSWORD` |
 | `LOG_LEVEL` | `info` | How much to log: `debug` (most), `info`, `warn` or `error` (least) |
 
-The API checks its settings when it starts. `POSTGRES_PASSWORD` is checked by Docker Compose instead. If one is wrong, it stops and tells you which. A variable set in your terminal takes priority over the same one in `server/.env`.
+The API checks its settings when it starts. `POSTGRES_PASSWORD` is checked by Docker Compose instead, and `DATABASE_URL` is used only by the database commands for now. If one is wrong, it stops and tells you which. A variable set in your terminal takes priority over the same one in `server/.env`.
 
 Logs are written to the terminal, one JSON object per line. Every response has an `X-Request-Id` header, which matches the `requestId` in that request's log lines.
 
@@ -81,7 +82,9 @@ Logs are written to the terminal, one JSON object per line. Every response has a
 | `npm run services:down` | Stops them and keeps their data |
 | `npm run dev` | Starts the API and restarts it on changes |
 | `npm start` | Starts the API without watching for changes |
-| `npm test` | Runs the server tests |
+| `npm test` | Runs the server tests that don't need a database |
+| `npm run test:db` | Runs the tests that need PostgreSQL; start the services first |
+| `npm run db:migrate` | Updates the database after a change to `server/prisma/schema.prisma` |
 | `npm run lint` | Reports likely mistakes |
 | `npm run lint:fix` | Fixes the mistakes that can be fixed automatically |
 | `npm run format` | Rewrites files in the standard layout |

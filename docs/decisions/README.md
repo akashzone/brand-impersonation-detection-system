@@ -2,7 +2,7 @@
 
 An architecture decision record (ADR) is a short note that says what we decided, why, and what it costs us. If a decision changes, we add a new ADR that replaces the old one instead of rewriting history.
 
-All of these were approved by the developer on 2026-12-23 as part of the kickoff plan. The IDs in the "Plan ref" column point back to that plan.
+ADR-001 to ADR-013 were approved by the developer on 2026-12-23 as part of the kickoff plan. Later ones carry their own date. The IDs in the "Plan ref" column point back to that plan.
 
 | ADR | Decision | Plan ref | Differs from |
 |---|---|---|---|
@@ -19,5 +19,6 @@ All of these were approved by the developer on 2026-12-23 as part of the kickoff
 | [011](011-scoring-clarifications.md) | Rounding, completeness flag, statuses | C8, C9, C11 | – |
 | [012](012-untrusted-llm-extraction.md) | Rules first, LLM output is checked | C15, C19 | – |
 | [013](013-external-requests-and-pipeline-order.md) | Who may contact what, and in which order | C5, C6, C20 | Proposal §4.2.3 (order only) |
+| [014](014-prisma-7.md) | Prisma 7, pinned to an exact version | – | – |
 
 "Differs from" entries must also be reported as deviations in the final research report.

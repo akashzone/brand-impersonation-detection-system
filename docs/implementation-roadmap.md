@@ -2,7 +2,7 @@
 
 Phases are done in order, one approved task at a time. The reasons for this order are in [ADR-008](decisions/008-roadmap-order.md).
 
-**Current position:** Phase 1. The Express application has validated settings, central error handling, security headers, CORS, size limits and structured logging. PostgreSQL and Redis run in Docker; Prisma is next.
+**Current position:** Phase 1. The Express application has validated settings, central error handling, security headers, CORS, size limits and structured logging. PostgreSQL and Redis run in Docker, and Prisma can query PostgreSQL. The health endpoint is next.
 
 | Phase | Goal | Needs an API key | Status |
 |---|---|---|---|
@@ -40,13 +40,13 @@ A phase is complete only when its tests have been run and pass.
 - [x] Security headers, CORS and request size limits
 - [x] Structured logger that hides sensitive values
 - [x] Docker Compose with PostgreSQL (host port 5433) and Redis (host port 6380)
-- [ ] Prisma setup
+- [x] Prisma setup
 - [ ] Health endpoint that checks PostgreSQL and Redis
 - [ ] GitHub Actions workflow
 
 **Done when:** the services start with one command, tests pass locally and in CI, and no secrets are in the repository.
 
-These ports avoid clashes with the PostgreSQL 18 already installed on the development machine and with other projects' containers. Before setting up Prisma, check that its current version works with CommonJS JavaScript, then pin that version.
+These ports avoid clashes with the PostgreSQL 18 already installed on the development machine and with other projects' containers. Prisma is pinned to version 7 ([ADR-014](decisions/014-prisma-7.md)). There are no tables yet, so the first migration comes in Phase 3. Tests that write data will then need their own database, separate from the development one.
 
 ## Phase 2: Module contract and scoring engine
 

@@ -3,5 +3,8 @@ package-lock.json
 coverage/
 dist/
 
+# Created by a VS Code extension, not by us
+.github/modernize/
+
 # Documents are formatted by hand
 *.md

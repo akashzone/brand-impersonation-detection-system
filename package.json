@@ -24,6 +24,8 @@
     "start": "npm start -w server",
     "test": "npm test -w server",
     "services:up": "docker compose --env-file server/.env up -d --wait",
-    "services:down": "docker compose --env-file server/.env down"
+    "services:down": "docker compose --env-file server/.env down",
+    "test:db": "npm run test:db -w server",
+    "db:migrate": "npm run db:migrate -w server"
   }
 }

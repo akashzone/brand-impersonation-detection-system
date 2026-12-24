@@ -2,7 +2,8 @@ const js = require('@eslint/js');
 const globals = require('globals');
 
 module.exports = [
-  { ignores: ['**/node_modules/', '**/coverage/', '**/dist/'] },
+  // .github/modernize/ is created by a VS Code extension, not by us.
+  { ignores: ['**/node_modules/', '**/coverage/', '**/dist/', '.github/modernize/'] },
 
   js.configs.recommended,
 
