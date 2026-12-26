@@ -115,6 +115,16 @@ describe('snapshots', () => {
     expect(saved.modules.M2.score).toBe(80);
   });
 
+  it('does not save a message whose AI extraction failed', async () => {
+    const extractWithLlm = async () => Promise.reject(new Error('busy'));
+    const modules = {
+      ...modulesWith([FLAGGED, FLAGGED, FLAGGED]),
+      m1: createTextModule({ extractWithLlm, logger }),
+    };
+
+    await expect(take([], { modules })).resolves.toBeNull();
+  });
+
   it('saves nothing when the limit stays reached', async () => {
     const used = { status: 'QUOTA_USED' };
 

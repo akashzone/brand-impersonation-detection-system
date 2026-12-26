@@ -60,7 +60,9 @@ const envSchema = z.object({
 
   // Without this key, M1 uses its fixed rules only.
   GEMINI_API_KEY: optionalKey,
-  GEMINI_MODEL: z.string().trim().min(1, 'must not be empty').default('gemini-flash-latest'),
+  // An exact version, so that results stay comparable. The larger models are
+  // often overloaded for free keys.
+  GEMINI_MODEL: z.string().trim().min(1, 'must not be empty').default('gemini-3.5-flash-lite'),
 
   // Without these keys, M2 reports its checks as not done.
   SAFE_BROWSING_API_KEY: optionalKey,

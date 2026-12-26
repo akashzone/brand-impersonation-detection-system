@@ -11,6 +11,8 @@ describe('text rules (proposal Table 4.6)', () => {
     ['PAYMENT_REQUEST', 'Please pay a refundable security deposit of Rs 999.'],
     ['PAYMENT_REQUEST', 'You only need to cover shipping.'],
     ['PAYMENT_REQUEST', 'You have to pay first.'],
+    ['PAYMENT_REQUEST', 'To confirm, pay Rs 999 today.'],
+    ['PAYMENT_REQUEST', 'We want you to send us $20.'],
     ['SENSITIVE_INFORMATION', 'Share your OTP to confirm.'],
     ['SENSITIVE_INFORMATION', 'Log in with your Instagram to continue.'],
     ['SENSITIVE_INFORMATION', 'Send us your bank account number.'],
@@ -28,6 +30,9 @@ describe('text rules (proposal Table 4.6)', () => {
   it.each([
     'We never ask for a registration fee.',
     'There is no upfront payment.',
+    'We pay Rs 25,000 per reel for the launch of our serum.',
+    'We will pay a fee of $200 for two reels.',
+    'The brand will transfer ₹5,000 after the video is live.',
     'We will pay you Rs 20,000 for two reels about our new serum.',
     'Our budget is $500 per video. Usage rights for 30 days.',
     'Thanks for the lovely chat yesterday.',

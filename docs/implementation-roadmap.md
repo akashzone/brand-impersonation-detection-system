@@ -10,9 +10,9 @@ Phases are done in order, one approved task at a time. The reasons for this orde
 | 1 | Foundation: Express, PostgreSQL, Redis, CI | No | Done |
 | 2 | Module contract and scoring engine | No | Done |
 | 3 | Analysis pipeline with placeholder modules | No | Done |
-| 4 | M1 text analysis | Gemini, last part only | Done; not yet tried with a real Gemini key |
+| 4 | M1 text analysis | Gemini, last part only | Done; works with a real key |
 | 5 | M3 domain analysis | No | Done; the brand list still needs checking by hand |
-| 6 | M2 link and file reputation | VirusTotal, Safe Browsing | Done; not yet tried with real keys |
+| 6 | M2 link and file reputation | VirusTotal, Safe Browsing | Done; VirusTotal works with a real key, Google refuses the Safe Browsing key |
 | 7 | M5 community database and moderation | No | Done |
 | 8 | M4 sandbox | No | Done |
 | 9 | PDF, share links, retention | No | Done |

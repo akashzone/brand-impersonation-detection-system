@@ -7,7 +7,8 @@ const RULES = [
     description: 'The message asks you to pay a fee, deposit or other charge.',
     patterns: [
       /\b(?:registration|security|shipping|delivery|processing|verification|activation|onboarding|joining|enrol?lment|customs|courier|refundable|upfront|token)\s+(?:and\s+\w+\s+)?(?:fees?|deposits?|charges?|payments?|amounts?|costs?)\b/i,
-      /\b(?:pay|send|transfer|deposit)\s+(?:us\s+)?(?:a|an|the|just|only|your)?\s*(?:small|one-time|nominal|minimal|refundable|initial)?\s*(?:fees?|deposits?|charges?|(?:₹|\$|€|£|rs\.?\s?|inr\s?|usd\s?)\s?\d)/i,
+      // Not "we pay Rs 25,000": there the creator receives the money.
+      /(?<!\b(?:we|(?:we|brand|client|company)(?:'ll|’ll| will| can| would| also)|happy to|ready to)\s)\b(?:pay|send|transfer|deposit)\s+(?:us\s+)?(?:a|an|the|just|only|your)?\s*(?:small|one-time|nominal|minimal|refundable|initial)?\s*(?:fees?|deposits?|charges?|(?:₹|\$|€|£|rs\.?\s?|inr\s?|usd\s?)\s?\d)/i,
       /\byou(?:'ll| will)?\s+(?:need|have|are required)\s+to\s+(?:pay|deposit|transfer)\b/i,
       /\b(?:cover|bear)\s+(?:the\s+)?(?:shipping|delivery|courier|customs)\b/i,
     ],

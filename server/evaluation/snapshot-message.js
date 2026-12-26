@@ -28,8 +28,11 @@ function createRequestCounter(fetch) {
 const isOutOfQuota = ({ observations: { links = [], files = [] } }) =>
   [...links, ...files].some(({ virusTotal }) => virusTotal.status === 'QUOTA_USED');
 
+// The AI extraction is part of what is measured, so a failed one is not saved.
+const isExtractionFailed = ({ observations: { llm } }) => llm === 'FAILED';
+
 // Analyses one message and returns everything the evaluation needs, or null if
-// VirusTotal's limit was reached. Results that we already have are in the
+// VirusTotal's limit was reached or Gemini did not answer. Results that we already have are in the
 // cache, so trying again soon costs little.
 async function snapshotMessage({ message, modules, classify, counter, logger, attempts, wait }) {
   const requests = {};
@@ -49,7 +52,8 @@ async function snapshotMessage({ message, modules, classify, counter, logger, at
       requests[service] = (requests[service] ?? 0) + count;
     }
 
-    if (isOutOfQuota(run.results.find(({ module }) => module === 'M2'))) {
+    const resultOf = (id) => run.results.find(({ module }) => module === id);
+    if (isOutOfQuota(resultOf('M2')) || isExtractionFailed(resultOf('M1'))) {
       if (attempt < attempts) await wait();
       continue;
     }

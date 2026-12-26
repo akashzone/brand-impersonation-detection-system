@@ -94,6 +94,11 @@ The author of the code read the riskiest parts again: links and addresses, the s
 | Development tools (Jest) use a package with a moderate warning | Accepted: it is not part of the application |
 | The health endpoint has no request limit | Accepted for local use; limit it in the web server |
 
+## Known upkeep
+
+- Safe Browsing v4 is marked as deprecated by Google, without a published end date. Move to v5 before it ends. Until a check works, reports say "not checked".
+- The Gemini version is fixed ([ADR-022](decisions/022-gemini-model-and-limits.md)) and will be retired one day.
+
 ## Before a public deployment
 
 - HTTPS, with a web server that serves `client/dist`, passes `/api` on, and sends `frame-ancestors 'none'`.

@@ -15,7 +15,7 @@ describe('loadEnv', () => {
       PORT: 4300,
       CLIENT_ORIGIN: 'http://localhost:5173',
       LOG_LEVEL: 'info',
-      GEMINI_MODEL: 'gemini-flash-latest',
+      GEMINI_MODEL: 'gemini-3.5-flash-lite',
       TRUSTED_PROXIES: 0,
       REPORT_RETENTION_HOURS: 24,
       AUDIT_RETENTION_DAYS: 180,

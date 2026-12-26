@@ -74,7 +74,9 @@ async function main() {
         wait: () => new Promise((resolve) => setTimeout(resolve, WAIT_MS)),
       });
       if (!snapshot) {
-        console.log("VirusTotal's daily limit is probably reached. Run this again tomorrow.");
+        console.log(
+          "Gemini doesn't answer, or VirusTotal's daily limit is reached. Try again later.",
+        );
         return;
       }
       fs.appendFileSync(SNAPSHOTS, `${JSON.stringify(snapshot)}\n`);
