@@ -12,7 +12,7 @@ Phases are done in order, one approved task at a time. The reasons for this orde
 | 3 | Analysis pipeline with placeholder modules | No | Done |
 | 4 | M1 text analysis | Gemini, last part only | Done; works with a real key |
 | 5 | M3 domain analysis | No | Done; the brand list still needs checking by hand |
-| 6 | M2 link and file reputation | VirusTotal, Safe Browsing | Done; VirusTotal works with a real key, Google refuses the Safe Browsing key |
+| 6 | M2 link and file reputation | VirusTotal, Safe Browsing | Done; works with real keys |
 | 7 | M5 community database and moderation | No | Done |
 | 8 | M4 sandbox | No | Done |
 | 9 | PDF, share links, retention | No | Done |
